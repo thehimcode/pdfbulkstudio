@@ -72,7 +72,8 @@ $('textOptions').append(boxControls);
 const props={propName:'name',propType:'type',propCol:'col',propStatic:'static',propX:'x',propY:'y',propW:'w',propH:'h',propFamily:'family',propFontSize:'fontSize',propTracking:'tracking',propLeading:'leading',propColor:'color',propAlign:'align',propOverflow:'overflow',propBoxEnabled:'boxEnabled',propBoxColor:'boxColor',propBoxWidth:'boxWidth',propBoxPadding:'boxPadding',propCodeColor:'codeColor',propStandard:'standard',propShowText:'showText',propBarPct:'barPct',propQuiet:'quiet'};
 Object.entries(props).forEach(([id,key])=>$(id).addEventListener('input',e=>{let f=selected();if(!f)return;let el=e.target;f[key]=el.type==='checkbox'?el.checked:el.type==='number'||el.type==='range'?num(el.value,0):el.value;if(key==='type'&&f.type==='qr')f.standard='qrcode';if(key==='type'&&f.type==='barcode'&&f.standard==='qrcode')f.standard='code128';if(key==='type')updatePanel();drawFields()}));
 $('fontFile').onchange=async e=>{let f=selected(),file=e.target.files[0];if(!f||!file)return;f.fontBytes=new Uint8Array(await file.arrayBuffer());f._measureFace=null;f.fontLabel=file.name;f.family=file.name.replace(/\.(ttf|otf)$/i,'');await registerPreviewFace(f);updatePanel();drawFields();renderConditionRules()};
-function drawFields(){let box=$('items');box.innerHTML='';let row=firstRow();state.fields.forEach(f=>{let el=document.createElement('div');el.className='item'+(f.id===state.selected&&!state.livePreview?' selected':'');el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px';if(f.type==='text'){el.classList.add('text-field');let inner=document.createElement('div');inner.className='text-inner';inner.style.textAlign=f.align;let val=getValue(f,row)||'ข้อความว่าง';let lines=layoutText(val,f, (t,size)=>measureTextField(f,t,size));let size=lines.size*state.scale;inner.style.font=`${size}px "${f.previewFamily||f.family}",sans-serif`;inner.style.letterSpacing=((f.tracking||0)*state.scale)+'px';inner.style.color=f.color;inner.style.lineHeight=String(f.leading||1.15);for(let line of lines.lines){let span=document.createElement('div');span.textContent=line;inner.append(span)}el.append(inner)}else{let code=getValue(f,row);if(window.bwipjs&&code){try{let png=makeCodeCanvas(f,code);let img=document.createElement('img');img.src=png.toDataURL();if(f.type==='barcode'){el.classList.add('barcode-field');img.className='barcode-bars';if(f.showText){const caption=document.createElement('div');caption.className='barcode-caption';caption.textContent=code;const labelPt=Math.min(15,Math.max(9,f.h*.23));caption.style.height=(labelPt*state.scale)+'px';caption.style.fontSize=(Math.min(11,Math.max(7,f.h*.16))*state.scale)+'px';caption.style.color=f.codeColor||'#000000';el.append(img,caption)}else el.append(img)}else el.append(img)}catch(ex){el.textContent='⚠ '+ex.message}}else el.textContent=f.type==='qr'?'QR CODE':'BARCODE';}if(f.id===state.selected&&!state.livePreview){for(const dir of ['nw','n','ne','e','se','s','sw','w']){let handle=document.createElement('div');handle.className='resize';handle.dataset.dir=dir;el.append(handle)}}el.onpointerdown=e=>{if(state.livePreview||e.button!==0)return;e.preventDefault();let dir=e.target.closest('.resize')?.dataset.dir||'';state.selected=f.id;updatePanel();const sx=e.clientX,sy=e.clientY,ox=f.x,oy=f.y,ow=f.w,oh=f.h;const move=ev=>{let dx=(ev.clientX-sx)/state.scale,dy=(ev.clientY-sy)/state.scale;let left=ox,top=oy,right=ox+ow,bottom=oy+oh;const minSize=12;if(dir){if(dir.includes('w'))left=clamp(ox+dx,0,right-minSize);if(dir.includes('e'))right=clamp(ox+ow+dx,left+minSize,state.pageW);if(dir.includes('n'))top=clamp(oy+dy,0,bottom-minSize);if(dir.includes('s'))bottom=clamp(oy+oh+dy,top+minSize,state.pageH);f.x=left;f.y=top;f.w=right-left;f.h=bottom-top}else{f.x=clamp(ox+dx,0,Math.max(0,state.pageW-f.w));f.y=clamp(oy+dy,0,Math.max(0,state.pageH-f.h))}el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px'};const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);drawFields();updatePanel()};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);drawFieldsSelection(f.id)};box.append(el)});$('fieldList').innerHTML='';state.fields.forEach(f=>{let div=document.createElement('div');div.className='fieldBtn'+(f.id===state.selected?' active':'');div.textContent=f.name+' · '+(f.col||'ค่าคงที่');div.onclick=()=>{state.selected=f.id;updatePanel();drawFields()};$('fieldList').append(div)})}
+const ruleColored=f=>typeof ruleFieldColors==='function'?ruleFieldColors(f):f;
+function drawFields(){let box=$('items');box.innerHTML='';let row=firstRow();state.fields.forEach(f=>{let el=document.createElement('div');el.className='item'+(f.id===state.selected&&!state.livePreview?' selected':'');el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px';if(f.type==='text'){el.classList.add('text-field');let inner=document.createElement('div');inner.className='text-inner';inner.style.textAlign=f.align;let val=getValue(f,row)||'ข้อความว่าง';let lines=layoutText(val,f, (t,size)=>measureTextField(f,t,size));let size=lines.size*state.scale;inner.style.font=`${size}px "${f.previewFamily||f.family}",sans-serif`;inner.style.letterSpacing=((f.tracking||0)*state.scale)+'px';inner.style.color=ruleColored(f).color;inner.style.lineHeight=String(f.leading||1.15);for(let line of lines.lines){let span=document.createElement('div');span.textContent=line;inner.append(span)}el.append(inner)}else{let code=getValue(f,row);if(window.bwipjs&&code){try{let png=makeCodeCanvas(ruleColored(f),code);let img=document.createElement('img');img.src=png.toDataURL();if(f.type==='barcode'){el.classList.add('barcode-field');img.className='barcode-bars';if(f.showText){const caption=document.createElement('div');caption.className='barcode-caption';caption.textContent=code;const labelPt=Math.min(15,Math.max(9,f.h*.23));caption.style.height=(labelPt*state.scale)+'px';caption.style.fontSize=(Math.min(11,Math.max(7,f.h*.16))*state.scale)+'px';caption.style.color=ruleColored(f).codeColor||'#000000';el.append(img,caption)}else el.append(img)}else el.append(img)}catch(ex){el.textContent='⚠ '+ex.message}}else el.textContent=f.type==='qr'?'QR CODE':'BARCODE';}if(f.id===state.selected&&!state.livePreview){for(const dir of ['nw','n','ne','e','se','s','sw','w']){let handle=document.createElement('div');handle.className='resize';handle.dataset.dir=dir;el.append(handle)}}el.onpointerdown=e=>{if(state.livePreview||e.button!==0)return;e.preventDefault();let dir=e.target.closest('.resize')?.dataset.dir||'';state.selected=f.id;updatePanel();const sx=e.clientX,sy=e.clientY,ox=f.x,oy=f.y,ow=f.w,oh=f.h;const move=ev=>{let dx=(ev.clientX-sx)/state.scale,dy=(ev.clientY-sy)/state.scale;let left=ox,top=oy,right=ox+ow,bottom=oy+oh;const minSize=12;if(dir){if(dir.includes('w'))left=clamp(ox+dx,0,right-minSize);if(dir.includes('e'))right=clamp(ox+ow+dx,left+minSize,state.pageW);if(dir.includes('n'))top=clamp(oy+dy,0,bottom-minSize);if(dir.includes('s'))bottom=clamp(oy+oh+dy,top+minSize,state.pageH);f.x=left;f.y=top;f.w=right-left;f.h=bottom-top}else{f.x=clamp(ox+dx,0,Math.max(0,state.pageW-f.w));f.y=clamp(oy+dy,0,Math.max(0,state.pageH-f.h))}el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px'};const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);drawFields();updatePanel()};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);drawFieldsSelection(f.id)};box.append(el)});$('fieldList').innerHTML='';state.fields.forEach(f=>{let div=document.createElement('div');div.className='fieldBtn'+(f.id===state.selected?' active':'');div.textContent=f.name+' · '+(f.col||'ค่าคงที่');div.onclick=()=>{state.selected=f.id;updatePanel();drawFields()};$('fieldList').append(div)})}
 function drawFieldsSelection(id){document.querySelectorAll('.item').forEach((el,i)=>el.classList.toggle('selected',state.fields[i].id===id))}
 function makeCodeCanvas(f,value){let canvas=document.createElement('canvas');let opts={bcid:f.type==='qr'?'qrcode':f.standard,text:safe(value),scale:4,includetext:false};if(f.type==='qr'){opts.eclevel='M';opts.padding=0}else{opts.height=14*(f.barPct/100);opts.paddingwidth=0;opts.paddingheight=0}opts.barcolor=(f.codeColor||'#000000').replace('#','');opts.textcolor=opts.barcolor;bwipjs.toCanvas(canvas,opts);return canvas}
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)}
@@ -116,7 +117,8 @@ async function generate(asPreview=false,selectedRows=null){
     page.setSize(pw,ph);
     page.translateContent(dx,dy);
    }
-   for(const field of state.fields){
+   for(const baseField of state.fields){
+    const field=ruleFieldColors(baseField,routes[idx]);
     const value=getValue(field,row);
     if(!value)continue;
     const x=dx+field.x*fitScale,y=dy+(srcH-field.y-field.h)*fitScale;
@@ -1171,7 +1173,7 @@ state.conditionRules=Array.isArray(state.conditionRules)?state.conditionRules:[]
 state.strictRules=!!state.strictRules;
 const pageRulePanel=document.createElement('details');
 pageRulePanel.id='pageRulePanel';
-pageRulePanel.innerHTML='<summary id="pageRuleTitle">เงื่อนไขหน้าต้นแบบและสีกรอบ</summary><div class="hint">ใช้เมื่อต้องการให้บางแถวใช้หน้าต้นแบบอื่น หรือเปลี่ยนสีกรอบข้อความ • ระบบตรวจเงื่อนไขจากบนลงล่างและใช้ข้อแรกที่ตรง • บันทึกไปกับ Layout</div><div id="pageRuleList"></div><button id="addPageRule" type="button">+ เพิ่มเงื่อนไข</button><div id="pageRuleFallback" class="rule-fallback"></div><label class="rule-strict"><input type="checkbox" id="strictRules"> หยุดสร้าง PDF ถ้ามีแถวที่ไม่ตรงเงื่อนไขใดเลย</label><div id="pageRulePreview" class="hint"></div>';
+pageRulePanel.innerHTML='<summary id="pageRuleTitle">เงื่อนไขหน้าต้นแบบและสี</summary><div class="hint">ใช้เมื่อต้องการให้บางแถวใช้หน้าต้นแบบอื่น หรือเปลี่ยนสีข้อความ กรอบ บาร์โค้ด และ QR • ระบบตรวจเงื่อนไขจากบนลงล่างและใช้ข้อแรกที่ตรง • บันทึกไปกับ Layout</div><div id="pageRuleList"></div><button id="addPageRule" type="button">+ เพิ่มเงื่อนไข</button><div id="pageRuleFallback" class="rule-fallback"></div><label class="rule-strict"><input type="checkbox" id="strictRules"> หยุดสร้าง PDF ถ้ามีแถวที่ไม่ตรงเงื่อนไขใดเลย</label><div id="pageRulePreview" class="hint"></div>';
 $('layoutHeading').before(pageRulePanel);
 pageRulePanel.addEventListener('toggle',()=>{if(!pageRulePanel.open)pageRulePanel.dataset.userClosed='1'});
 const pageRuleList=$('pageRuleList');
@@ -1226,10 +1228,10 @@ function resolvePageRoute(row,rowNumber){
  for(const entry of Array.isArray(rule.boxColors)?rule.boxColors:[]){
   if(!entry||entry.fieldId==null||entry.fieldId==='')continue;
   const field=state.fields.find(item=>String(item.id)===String(entry.fieldId));
-  if(!field||field.type!=='text')return {error:`แถว ${rowNumber}: ไม่พบช่องข้อความในเงื่อนไขข้อ ${index+1} กรุณาเลือกช่องใหม่`};
+  if(!field)return {error:`แถว ${rowNumber}: ไม่พบช่องในเงื่อนไขข้อ ${index+1} กรุณาเลือกช่องใหม่`};
   if(seen.has(String(field.id)))return {error:`แถว ${rowNumber}: ช่อง ${field.name} ถูกกำหนดสีซ้ำในเงื่อนไขข้อ ${index+1}`};
   seen.add(String(field.id));
-  if([entry.border,entry.fill].some(color=>color!=null&&!/^#[\da-f]{6}$/i.test(color)))return {error:`แถว ${rowNumber}: สีกรอบของช่อง ${field.name} ไม่ถูกต้อง`};
+  if([entry.border,entry.fill,entry.text,entry.code].some(color=>color!=null&&!/^#[\da-f]{6}$/i.test(color)))return {error:`แถว ${rowNumber}: สีกรอบของช่อง ${field.name} ไม่ถูกต้อง`};
   boxColors.push(entry);
  }
  return {page,boxColors,ruleIndex:index};
@@ -1241,6 +1243,26 @@ function ruleBoxColorsForField(route,field){
  if(entry?.fill!=null)colors.boxFillColor=entry.fill;
  return colors;
 }
+// Field copy with the colors set by the matching rule (text, box, barcode/QR).
+function previewRoute(){return resolvePageRoute(firstRow(),state.livePreview?state.livePageNum:num($('rowIndex').value,1))}
+function ruleFieldColors(field,route=previewRoute()){
+ const entry=route?.boxColors?.find(item=>String(item.fieldId)===String(field.id));
+ if(!entry)return field;
+ const colored={...field};
+ if(field.type==='text'){
+  if(entry.text!=null)colored.color=entry.text;
+  if(entry.border!=null)colored.boxColor=entry.border;
+  if(entry.fill!=null)colored.boxFillColor=entry.fill;
+ }else if(entry.code!=null){
+  colored.codeColor=entry.code;
+ }
+ return colored;
+}
+const ruleColorKeys={
+ text:[['text','ข้อความ',field=>field.color||'#121212'],['border','เส้นขอบ',field=>field.boxColor||'#333333'],['fill','พื้น',()=>'#ffffff']],
+ barcode:[['code','สีบาร์โค้ด',field=>field.codeColor||'#000000']],
+ qr:[['code','สี QR',field=>field.codeColor||'#000000']]
+};
 function enableBoxForColorEntry(entry){
  const field=state.fields.find(item=>String(item.id)===String(entry.fieldId));
  if(field&&field.type==='text'&&(entry.border!=null||entry.fill!=null)&&!field.boxEnabled){
@@ -1281,8 +1303,8 @@ function updateRuleStats(){
  if(!rules.length){fallback.textContent='';return}
  const base=num($('pageNum').value,1);
  fallback.textContent=state.rows.length
-  ?`กรณีอื่น ๆ: ${unmatched} แถว → `+(state.strictRules?(unmatched?'จะหยุดสร้าง PDF':'ไม่มีแถวที่ถูกหยุด'):`ใช้หน้า ${base} (หน้าปกติ) และสีกรอบปกติ`)
-  :`กรณีอื่น ๆ → `+(state.strictRules?'หยุดสร้าง PDF':`ใช้หน้า ${base} (หน้าปกติ) และสีกรอบปกติ`);
+  ?`กรณีอื่น ๆ: ${unmatched} แถว → `+(state.strictRules?(unmatched?'จะหยุดสร้าง PDF':'ไม่มีแถวที่ถูกหยุด'):`ใช้หน้า ${base} (หน้าปกติ) และสีปกติ`)
+  :`กรณีอื่น ๆ → `+(state.strictRules?'หยุดสร้าง PDF':`ใช้หน้า ${base} (หน้าปกติ) และสีปกติ`);
  fallback.classList.toggle('warn',state.strictRules&&unmatched>0);
 }
 let ruleRedrawTimer=null;
@@ -1293,12 +1315,11 @@ function renderConditionRules(){
  const rules=state.conditionRules||[];
  pageRulePanel.hidden=pageCount<2&&!state.fields.some(field=>field.type==='text')&&!rules.length;
  if(rules.length&&!pageRulePanel.open&&!pageRulePanel.dataset.userClosed)pageRulePanel.open=true;
- $('pageRuleTitle').textContent=rules.length?`เงื่อนไขหน้าต้นแบบและสีกรอบ (${rules.length} ข้อ)`:'เงื่อนไขหน้าต้นแบบและสีกรอบ';
+ $('pageRuleTitle').textContent=rules.length?`เงื่อนไขหน้าต้นแบบและสี (${rules.length} ข้อ)`:'เงื่อนไขหน้าต้นแบบและสี';
  $('strictRules').checked=!!state.strictRules;
  $('strictRules').parentElement.hidden=!rules.length;
  pageRuleList.replaceChildren();
  ruleStatElements=[];
- const textFields=state.fields.filter(field=>field.type==='text');
  rules.forEach((rule,index)=>{
   const card=document.createElement('div');
   card.className='rule-card';
@@ -1356,14 +1377,24 @@ function renderConditionRules(){
    const line=document.createElement('div');
    line.className='rule-line rule-color';
    const fieldSelect=document.createElement('select');
-   fieldSelect.setAttribute('aria-label',`ช่องสีกรอบ ${colorIndex+1} เงื่อนไข ${index+1}`);
-   fieldSelect.add(new Option('เลือกช่องข้อความ',''));
-   textFields.forEach(field=>fieldSelect.add(new Option(field.name+(field.boxEnabled?'':' (จะเปิดกรอบให้)'),field.id)));
-   if(entry.fieldId!=null&&entry.fieldId!==''&&!textFields.some(field=>String(field.id)===String(entry.fieldId)))fieldSelect.add(new Option('ไม่พบช่องเดิม กรุณาเลือกใหม่',entry.fieldId));
+   fieldSelect.setAttribute('aria-label',`ช่องที่เปลี่ยนสี ${colorIndex+1} เงื่อนไข ${index+1}`);
+   fieldSelect.add(new Option('เลือกช่อง',''));
+   state.fields.forEach(field=>fieldSelect.add(new Option(field.name,field.id)));
+   const target=state.fields.find(field=>String(field.id)===String(entry.fieldId));
+   if(entry.fieldId!=null&&entry.fieldId!==''&&!target)fieldSelect.add(new Option('ไม่พบช่องเดิม กรุณาเลือกใหม่',entry.fieldId));
    fieldSelect.value=entry.fieldId==null?'':String(entry.fieldId);
-   fieldSelect.onchange=()=>{entry.fieldId=fieldSelect.value||null;enableBoxForColorEntry(entry);renderConditionRules();drawPage()};
-   line.append(ruleText('และเปลี่ยนสีกรอบ'),fieldSelect);
-   for(const [key,label,defaultColor] of [['border','เส้นขอบ','#333333'],['fill','พื้น','#ffffff']]){
+   fieldSelect.onchange=()=>{
+    entry.fieldId=fieldSelect.value||null;
+    const chosen=state.fields.find(field=>String(field.id)===String(entry.fieldId));
+    // Keep only the color keys that apply to the new field type; turn on its main color.
+    const keys=chosen?ruleColorKeys[chosen.type]||[]:[];
+    for(const key of ['text','border','fill','code'])if(!keys.some(([k])=>k===key))entry[key]=null;
+    if(chosen&&!keys.some(([key])=>entry[key]!=null))entry[keys[0][0]]=keys[0][2](chosen);
+    enableBoxForColorEntry(entry);renderConditionRules();drawPage();
+   };
+   line.append(ruleText('และเปลี่ยนสี'),fieldSelect);
+   for(const [key,label,currentColor] of target?ruleColorKeys[target.type]||[]:[]){
+    const defaultColor=currentColor(target);
     const toggleLabel=document.createElement('label');
     toggleLabel.className='rule-color-toggle';
     const toggle=document.createElement('input');
@@ -1392,10 +1423,12 @@ function renderConditionRules(){
   const addColor=document.createElement('button');
   addColor.type='button';
   addColor.className='rule-add-color';
-  addColor.textContent='+ เปลี่ยนสีกรอบช่องข้อความ';
-  addColor.disabled=!textFields.length;
+  addColor.textContent='สิ่งที่ต้องเปลี่ยน';
+  addColor.disabled=!state.fields.length;
   addColor.onclick=()=>{
-   const entry={fieldId:textFields.length===1?textFields[0].id:null,border:'#333333',fill:null};
+   const only=state.fields.length===1?state.fields[0]:null;
+   const entry={fieldId:only?only.id:null,text:null,border:null,fill:null,code:null};
+   if(only){const [key,,current]=ruleColorKeys[only.type][0];entry[key]=current(only)}
    boxColors.push(entry);enableBoxForColorEntry(entry);renderConditionRules();drawPage();
   };
   const stat=document.createElement('div');
@@ -1409,7 +1442,7 @@ function renderConditionRules(){
   pageRuleList.append(card);
  });
  updateRuleStats();
- if(!rules.length)$('pageRulePreview').textContent='ยังไม่มีเงื่อนไข • ทุกแถวใช้หน้าต้นแบบและสีกรอบปกติ';
+ if(!rules.length)$('pageRulePreview').textContent='ยังไม่มีเงื่อนไข • ทุกแถวใช้หน้าต้นแบบและสีปกติ';
 }
 $('strictRules').onchange=()=>{state.strictRules=$('strictRules').checked;updateRuleStats();drawPage()};
 $('addPageRule').onclick=()=>{
