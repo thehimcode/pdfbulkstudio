@@ -9,7 +9,7 @@
 #inlinePreview{width:100%;text-align:center}#inlinePreview[hidden],#editWorkspace[hidden]{display:none!important}#previewCanvas{display:block;max-width:100%;margin:10px auto;box-shadow:0 8px 30px #0009;background:#fff}.navPreview{display:flex;align-items:center;justify-content:center;gap:8px;background:#203346;border-radius:8px;padding:9px;flex-wrap:wrap}.navPreview button{width:auto;min-width:46px}.navPreview label{margin:0;display:flex;align-items:center;gap:6px}.navPreview input{width:76px;text-align:center}#editWorkspace{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 </style></head><body>
 <header><div><h1>▦ PDF Bulk Studio <span class="pill">Client-side</span></h1><small>วางข้อมูลจาก Excel ลงบน PDF พร้อมบาร์โค้ดและ QR Code</small></div></header>
-<main><section><h2>① ไฟล์ต้นฉบับและข้อมูล</h2><div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="เลือกไฟล์ หรือลากไฟล์มาวาง"><strong>ลากไฟล์มาวางที่นี่</strong> หรือคลิกเพื่อเลือกไฟล์<span>PDF ต้นแบบ • Excel/CSV • Layout (.json) เลือกพร้อมกันได้</span></div><input id="anyFileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf" hidden><ul id="loadedFiles" class="loaded-files"></ul><input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden><input id="excelInput" type="file" accept=".xlsx,.xls,.csv" hidden><div id="pageNumRow" hidden><label>หน้าต้นแบบ (หน้าปกติ)</label><select id="pageNum"><option value="1">1</option></select></div><div id="sheetRow" hidden><label>แผ่นงาน</label><select id="sheetSelect"></select></div><input id="rowIndex" type="number" min="1" value="1" hidden><div id="dataDiagnostics" class="hint" role="status" aria-live="polite"></div><h3 id="fieldsHeading">เพิ่มช่องข้อมูล</h3><div class="row"><button id="addText">+ ข้อความ</button><button id="addBarcode">+ บาร์โค้ด</button><button id="addQr">+ QR</button></div><h3>รายการช่องที่วางบนหน้า</h3><div id="fieldList"></div><button id="remove" style="background:#62373e">ลบช่องที่เลือก</button><h3 id="layoutHeading">จัดการแบบฟอร์ม</h3><div class="row"><button id="saveLayout">บันทึก Layout</button><button id="loadLayout">เปิด Layout</button></div><input type="file" id="layoutInput" accept=".json" hidden><p class="hint">ไฟล์ Layout เก็บตำแหน่ง การผูกคอลัมน์ เงื่อนไข และไฟล์ฟอนต์ (ไม่รวมไฟล์ PDF/Excel) • ระบบจำ Layout ล่าสุดไว้ในเบราว์เซอร์ให้อัตโนมัติ</p><h3>ส่งออก</h3><div id="exportOptions"></div><label for="pageSize">ขนาดหน้าที่ส่งออก</label><select id="pageSize"><option value="original">ตาม PDF</option><option value="a4">A4 (210×297 mm)</option><option value="letter">Letter</option></select><button id="previewAll">👁 ดูตัวอย่างในหน้างาน</button><button class="primary" id="generate">สร้าง PDF จาก Excel</button><div id="status">เริ่มต้น: เลือก PDF และ Excel</div></section>
+<main><section><h2>① ไฟล์ต้นฉบับและข้อมูล</h2><div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="เลือกไฟล์ หรือลากไฟล์มาวาง"><strong>ลากไฟล์มาวางที่นี่</strong> หรือคลิกเพื่อเลือกไฟล์<span>PDF ต้นแบบ • Excel/CSV • Layout (.json) เลือกพร้อมกันได้</span></div><input id="anyFileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf" hidden><ul id="loadedFiles" class="loaded-files"></ul><input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden><input id="excelInput" type="file" accept=".xlsx,.xls,.csv" hidden><div id="pageNumRow" hidden><label>หน้าต้นแบบ (หน้าปกติ)</label><select id="pageNum"><option value="1">1</option></select></div><div id="sheetRow" hidden><label>แผ่นงาน</label><select id="sheetSelect"></select></div><input id="rowIndex" type="number" min="1" value="1" hidden><div id="dataDiagnostics" class="hint" role="status" aria-live="polite"></div><h3 id="fieldsHeading">เพิ่มช่องข้อมูล</h3><div class="row"><button id="addText">+ ข้อความ</button><button id="addBarcode">+ บาร์โค้ด</button><button id="addQr">+ QR</button></div><h3>รายการช่องที่วางบนหน้า</h3><div id="fieldList"></div><button id="remove" style="background:#62373e">ลบช่องที่เลือก</button><h3 id="layoutHeading">จัดการแบบฟอร์ม</h3><div class="row"><button id="saveLayout">บันทึก Layout</button><button id="loadLayout">เปิด Layout</button></div><input type="file" id="layoutInput" accept=".json" hidden><p class="hint">ไฟล์ Layout เป็นไฟล์เล็ก เก็บตำแหน่ง การผูกคอลัมน์ เงื่อนไข และ<b>ชื่อ</b>ไฟล์ PDF/Excel/ฟอนต์ที่ใช้ (ไม่เก็บตัวไฟล์) • เปิด Layout แล้วระบบจะบอกว่าต้องเปิดไฟล์ใดเพิ่ม</p><h3>ส่งออก</h3><div id="exportOptions"></div><label for="pageSize">ขนาดหน้าที่ส่งออก</label><select id="pageSize"><option value="original">ตาม PDF</option><option value="a4">A4 (210×297 mm)</option><option value="letter">Letter</option></select><button id="previewAll">👁 ดูตัวอย่างในหน้างาน</button><button class="primary" id="generate">สร้าง PDF จาก Excel</button><div id="status">เริ่มต้น: เลือก PDF และ Excel</div></section>
 <section class="workspace"><div id="inlinePreview" hidden><div class="navPreview"><button id="prevPreview" type="button" aria-label="หน้าก่อนหน้า">◀</button><label>หน้า <input id="previewPage" type="number" min="1" value="1" aria-label="เลขหน้า"></label><span id="previewTotal">/ 1</span><button id="nextPreview" type="button" aria-label="หน้าถัดไป">▶</button><button id="closeInlinePreview" type="button">ปิดตัวอย่าง</button></div><canvas id="previewCanvas"></canvas><div class="hint">ตัวอย่างจากไฟล์ PDF ที่สร้างจริง</div></div><div id="editWorkspace"><div class="navPreview" id="livePreviewNav" hidden><button id="prevLive" type="button" aria-label="หน้าก่อนหน้า">❮</button><label>หน้า <input id="livePage" type="number" min="1" value="1" aria-label="เลขหน้าตัวอย่าง"></label><span id="liveTotal">/ 1</span><button id="nextLive" type="button" aria-label="หน้าถัดไป">❯</button><button id="closeLive" type="button">ปิดตัวอย่าง</button></div><div class="hint" id="editorHint">ลากเพื่อย้ายตำแหน่ง • ลากมุมล่างขวาเพื่อปรับขนาด • เลือกแถวตัวอย่างเพื่อดูข้อมูลจริง</div><div id="sheetWrap"><canvas id="pdfCanvas"></canvas><div id="items"></div></div><div class="hint">ตำแหน่งและขนาดวัดจาก PDF จริง หน่วย pt (1 pt = 1/72 นิ้ว)</div></div></section>
 <section class="props"><h2>② คุณสมบัติช่องข้อมูล</h2><div id="noSelection" class="hint">เพิ่มช่องข้อความ/บาร์โค้ด แล้วคลิกเพื่อแก้ไขคุณสมบัติ</div><div id="editPanel" hidden><label>ชื่อช่อง</label><input id="propName"><label>ประเภท</label><select id="propType"><option value="text">ข้อความ</option><option value="barcode">บาร์โค้ด</option><option value="qr">QR Code</option></select><label>ข้อมูลจากคอลัมน์ Excel</label><select id="propCol"></select><label>หรือใช้ข้อความคงที่ (หากไม่เลือกคอลัมน์)</label><input id="propStatic" placeholder="ข้อความ"><div class="grid2"><div><label>X (pt)</label><input type="number" step="0.5" id="propX"></div><div><label>Y จากด้านบน (pt)</label><input type="number" step="0.5" id="propY"></div><div><label>กว้าง (pt)</label><input type="number" min="5" step="0.5" id="propW"></div><div><label>สูง (pt)</label><input type="number" min="5" step="0.5" id="propH"></div></div><div id="textOptions"><label>ฟอนต์ในเครื่อง</label><button id="listFonts" type="button">ค้นหาฟอนต์ที่ติดตั้งในเครื่อง</button><select id="localFontSelect"><option value="">เลือกฟอนต์ในเครื่อง</option></select><div class="hint" id="fontHelp">ต้องใช้ Chrome/Edge และอนุญาตเข้าถึง Local Fonts; หากเบราว์เซอร์ไม่รองรับ อัปโหลดไฟล์ฟอนต์แทน</div><label>ชื่อฟอนต์ที่ใช้งาน</label><input id="propFamily" value="Arial" readonly title="เลือกจากรายการฟอนต์ในเครื่องหรืออัปโหลดไฟล์ฟอนต์"><label>อัปโหลดไฟล์ฟอนต์ TTF/OTF สำหรับฝังลง PDF</label><input id="fontFile" type="file" accept=".ttf,.otf"><div id="fontName" class="hint">ภาษาไทยจำเป็นต้องอัปโหลดไฟล์ฟอนต์</div><div class="row"><div><label>ขนาดตัวอักษร (pt)</label><input type="number" id="propFontSize" min="4" value="16"></div><div><label>สี</label><input type="color" id="propColor" value="#121212"></div></div><div class="row"><div><label>ระยะห่างตัวอักษร (pt)</label><input type="number" id="propTracking" min="-3" max="30" step="0.1" value="0"></div><div><label>ระยะห่างบรรทัด (เท่า)</label><input type="number" id="propLeading" min="0.7" max="4" step="0.05" value="1.15"></div></div><label>การจัดแนวข้อความภายในกล่อง</label><select id="propAlign"><option value="left">ซ้าย</option><option value="center">กลาง</option><option value="right">ขวา</option></select><label>จัดตำแหน่งวัตถุบนหน้ากระดาษ</label><div class="row"><button type="button" class="objectAlign" data-position="left">ชิดซ้าย</button><button type="button" class="objectAlign" data-position="center">กึ่งกลาง</button><button type="button" class="objectAlign" data-position="right">ชิดขวา</button></div><label>ข้อความยาวเกินกรอบ</label><select id="propOverflow"><option value="shrink">ลดขนาดอักษรให้พอดีกรอบ</option><option value="wrap">ตัดบรรทัดเฉพาะช่องว่าง และย่อตัวอักษรถ้าจำเป็น</option></select><div class="hint">ขึ้นบรรทัดใหม่เฉพาะตรงเว้นวรรคเท่านั้น หากบรรทัดยาวหรือสูงเกินกรอบ จะลดขนาดอักษรอัตโนมัติ</div></div><div id="codeOptions"><label>จัดตำแหน่งวัตถุบนหน้ากระดาษ</label><div class="row"><button type="button" class="objectAlign" data-position="left">ชิดซ้าย</button><button type="button" class="objectAlign" data-position="center">กึ่งกลาง</button><button type="button" class="objectAlign" data-position="right">ชิดขวา</button></div><label>มาตรฐาน</label><select id="propStandard"><option value="code128">Code 128</option><option value="ean13">EAN-13 (12/13 หลัก)</option><option value="ean8">EAN-8 (7/8 หลัก)</option><option value="upca">UPC-A (11/12 หลัก)</option><option value="code39">Code 39</option><option value="qrcode">QR Code</option></select><label><input type="checkbox" id="propShowText"> แสดงรหัสใต้แท่งบาร์โค้ด</label><label>ความสูงแท่ง (%)</label><input id="propBarPct" type="range" min="30" max="100" value="100"><div class="hint">ปรับความสูงของแท่งโดยไม่ตัดทิ้งข้อมูลรหัสบาร์โค้ด</div><label>สีบาร์โค้ด / QR Code</label><input id="propCodeColor" type="color" value="#000000"><label>ช่องว่างขอบซ้าย-ขวา (pt)</label><input id="propQuiet" type="number" value="8" min="0" max="30"></div><p class="hint">แสดงตัวอย่างในเบราว์เซอร์อาจต่างจาก PDF เล็กน้อย การส่งออกจะฝังฟอนต์ที่เลือกและคงคุณภาพ PDF ต้นแบบ</p></div></section></main><div class="preview-modal" id="previewModal"><div class="preview-toolbar"><strong style="flex:1">ตัวอย่าง PDF ทุกหน้า</strong><span class="hint">ใช้ปุ่มเปลี่ยนหน้าในตัวอ่าน PDF เพื่อดูทุกหน้า</span><button id="closePreview">ปิด</button></div><iframe title="PDF preview" id="previewFrame"></iframe></div>
 <script src="./vendor/pdf.min.js"></script><script>if(window.pdfjsLib){window.pdfWorkerSrc='./vendor/pdf.worker.min.js'}else{window.pdfWorkerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>')}</script>
@@ -52,13 +52,13 @@ function refreshDataDiagnostics(){const notice=$('dataDiagnostics');if(!notice)r
 function selected(){return state.fields.find(f=>f.id===state.selected)}
 function checkLib(){let missing=[];for(const [id,key] of [['PDF.js','pdfjsLib'],['pdf-lib','PDFLib'],['fontkit','fontkit'],['SheetJS','XLSX'],['bwip-js','bwipjs']])if(!window[key])missing.push(id);if(missing.length)status('ไม่สามารถโหลดไลบรารี: '+missing.join(', ')+'\nหากออฟไลน์ ให้เชื่อมต่ออินเทอร์เน็ตแล้วเรียก vendor\\download-offline-assets.ps1 หนึ่งครั้ง');return !missing.length}
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=window.pdfWorkerSrc||'./vendor/pdf.worker.min.js';window.addEventListener('load',checkLib);
-function fitHeight(){const pane=document.querySelector('.workspace'),editor=$('editWorkspace');const others=editor?[...editor.children].filter(el=>el.id!=='sheetWrap'&&el.offsetParent&&getComputedStyle(el).position!=='fixed').reduce((sum,el)=>sum+el.offsetHeight+12,0):0;return Math.max(360,pane.clientHeight-40-others)}
-function previewDims(){let available=Math.max(320,Math.min(1200,document.querySelector('.workspace').clientWidth-42));state.scale=Math.min(1.55,available/state.pageW,fitHeight()/state.pageH);$('sheetWrap').style.width=state.pageW*state.scale+'px';$('sheetWrap').style.height=state.pageH*state.scale+'px';$('pdfCanvas').width=Math.round(state.pageW*state.scale);$('pdfCanvas').height=Math.round(state.pageH*state.scale)}
+function fitHeight(){const pane=document.querySelector('.workspace'),editor=$('editWorkspace');const others=editor?[...editor.children].filter(el=>el.id!=='sheetWrap'&&el.offsetParent&&getComputedStyle(el).position!=='fixed').reduce((sum,el)=>sum+el.offsetHeight+12,0):0;return Math.max(360,pane.offsetHeight-58-others)}
+function previewDims(){let available=Math.max(320,Math.min(1200,document.querySelector('.workspace').offsetWidth-60));state.scale=Math.min(1.55,available/state.pageW,fitHeight()/state.pageH)*(state.zoom||1);$('sheetWrap').style.width=state.pageW*state.scale+'px';$('sheetWrap').style.height=state.pageH*state.scale+'px';$('pdfCanvas').width=Math.round(state.pageW*state.scale);$('pdfCanvas').height=Math.round(state.pageH*state.scale)}
 async function drawPage(){previewDims();let canvas=$('pdfCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);if(!state.pdfJs){drawFields();return}let page=await state.pdfJs.getPage(num($('pageNum').value,1));let native=page.getViewport({scale:1});state.pageW=native.width;state.pageH=native.height;previewDims();await page.render({canvasContext:ctx,viewport:page.getViewport({scale:state.scale})}).promise;drawFields()}
 async function loadPdfFile(file){if(!file)return false;try{if(!checkLib())return false;state.pdfBytes=new Uint8Array(await file.arrayBuffer());state.pdfJs=await pdfjsLib.getDocument({data:state.pdfBytes.slice()}).promise;let s=$('pageNum');s.innerHTML='';for(let i=1;i<=state.pdfJs.numPages;i++)s.add(new Option('หน้า '+i,i));if(state.layoutPage&&state.layoutPage<=state.pdfJs.numPages)s.value=String(state.layoutPage);$('pageNumRow').hidden=state.pdfJs.numPages<2;await drawPage();if(typeof setLoadedFile==='function')setLoadedFile('pdf',file.name,state.pdfJs.numPages+' หน้า');if(typeof renderConditionRules==='function')renderConditionRules();status('โหลด PDF: '+file.name+' ('+state.pdfJs.numPages+' หน้า)');return true}catch(err){status('เปิด PDF ไม่สำเร็จ: '+err.message);return false}}
 $('pdfInput').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';loadPdfFile(file)});
 $('pageNum').onchange=drawPage;
-async function loadDataFile(f){if(!f)return false;try{if(!checkLib())return false;let b=await f.arrayBuffer();state.book=XLSX.read(b,{type:'array',cellDates:false});$('sheetSelect').innerHTML='';state.book.SheetNames.forEach(n=>$('sheetSelect').add(new Option(n,n)));const firstWithData=state.book.SheetNames.find(n=>XLSX.utils.sheet_to_json(state.book.Sheets[n],{header:1,defval:'',raw:false}).slice(1).some(r=>r.some(v=>safe(v).trim())));if(firstWithData)$('sheetSelect').value=firstWithData;$('sheetRow').hidden=state.book.SheetNames.length<2;readSheet();state.dataFileName=f.name;if(typeof setLoadedFile==='function')setLoadedFile('data',f.name,state.rows.length+' แถว');status('โหลดข้อมูล: '+f.name+' ('+state.rows.length+' รายการ)');return true}catch(err){status('อ่านไฟล์ข้อมูลไม่สำเร็จ: '+err.message);return false}}
+async function loadDataFile(f){if(!f)return false;try{if(!checkLib())return false;let b=await f.arrayBuffer();state.book=XLSX.read(b,{type:'array',cellDates:false});$('sheetSelect').innerHTML='';state.book.SheetNames.forEach(n=>$('sheetSelect').add(new Option(n,n)));const firstWithData=state.book.SheetNames.find(n=>XLSX.utils.sheet_to_json(state.book.Sheets[n],{header:1,defval:'',raw:false}).slice(1).some(r=>r.some(v=>safe(v).trim())));if(firstWithData)$('sheetSelect').value=firstWithData;const wantedSheet=state.layoutSources?.data?.sheet;if(wantedSheet&&state.book.SheetNames.includes(wantedSheet))$('sheetSelect').value=wantedSheet;$('sheetRow').hidden=state.book.SheetNames.length<2;readSheet();state.dataFileName=f.name;if(typeof setLoadedFile==='function')setLoadedFile('data',f.name,state.rows.length+' แถว');status('โหลดข้อมูล: '+f.name+' ('+state.rows.length+' รายการ)');return true}catch(err){status('อ่านไฟล์ข้อมูลไม่สำเร็จ: '+err.message);return false}}
 $('excelInput').onchange=e=>{const file=e.target.files[0];e.target.value='';loadDataFile(file)};
 $('sheetSelect').onchange=readSheet;$('rowIndex').oninput=()=>drawFields();
 function readSheet(){let s=state.book.Sheets[$('sheetSelect').value];let matrix=XLSX.utils.sheet_to_json(s,{header:1,defval:'',raw:false});let heads=(matrix[0]||[]).map((h,i)=>safe(h).trim()||'column_'+(i+1));let used=new Set();state.cols=heads.map((h,i)=>{let name=h;while(used.has(name))name=h+'_'+(i+1);used.add(name);return name});state.rows=matrix.slice(1).filter(r=>r.some(v=>safe(v).trim())).map(r=>Object.fromEntries(state.cols.map((c,i)=>[c,safe(r[i])])));$('rowIndex').max=Math.max(1,state.rows.length);$('rowIndex').value=1;if(state.livePreview)goLivePage(1);fillCols();drawFields()}
@@ -74,7 +74,7 @@ const props={propName:'name',propType:'type',propCol:'col',propStatic:'static',p
 Object.entries(props).forEach(([id,key])=>$(id).addEventListener('input',e=>{let f=selected();if(!f)return;let el=e.target;f[key]=el.type==='checkbox'?el.checked:el.type==='number'||el.type==='range'?num(el.value,0):el.value;if(key==='type'&&f.type==='qr')f.standard='qrcode';if(key==='type'&&f.type==='barcode'&&f.standard==='qrcode')f.standard='code128';if(key==='type')updatePanel();drawFields()}));
 $('fontFile').onchange=async e=>{let f=selected(),file=e.target.files[0];if(!f||!file)return;f.fontBytes=new Uint8Array(await file.arrayBuffer());f._measureFace=null;f.fontLabel=file.name;f.family=file.name.replace(/\.(ttf|otf)$/i,'');await registerPreviewFace(f);updatePanel();drawFields();renderConditionRules()};
 const ruleColored=f=>typeof ruleFieldColors==='function'?ruleFieldColors(f):f;
-function drawFields(){let box=$('items');box.innerHTML='';let row=firstRow();state.fields.forEach(f=>{let el=document.createElement('div');el.className='item'+(f.id===state.selected&&!state.livePreview?' selected':'');el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px';if(f.type==='text'){el.classList.add('text-field');let inner=document.createElement('div');inner.className='text-inner';inner.style.textAlign=f.align;let val=getValue(f,row)||'ข้อความว่าง';let lines=layoutText(val,f, (t,size)=>measureTextField(f,t,size));let size=lines.size*state.scale;inner.style.font=`${size}px "${f.previewFamily||f.family}",sans-serif`;inner.style.letterSpacing=((f.tracking||0)*state.scale)+'px';inner.style.color=ruleColored(f).color;inner.style.lineHeight=String(f.leading||1.15);for(let line of lines.lines){let span=document.createElement('div');span.textContent=line;inner.append(span)}el.append(inner)}else{let code=getValue(f,row);if(window.bwipjs&&code){try{let png=makeCodeCanvas(ruleColored(f),code);let img=document.createElement('img');img.src=png.toDataURL();if(f.type==='barcode'){el.classList.add('barcode-field');img.className='barcode-bars';if(f.showText){const caption=document.createElement('div');caption.className='barcode-caption';caption.textContent=code;const labelPt=Math.min(15,Math.max(9,f.h*.23));caption.style.height=(labelPt*state.scale)+'px';caption.style.fontSize=(Math.min(11,Math.max(7,f.h*.16))*state.scale)+'px';caption.style.color=ruleColored(f).codeColor||'#000000';el.append(img,caption)}else el.append(img)}else el.append(img)}catch(ex){el.textContent='⚠ '+ex.message}}else el.textContent=f.type==='qr'?'QR CODE':'BARCODE';}if(f.id===state.selected&&!state.livePreview){for(const dir of ['nw','n','ne','e','se','s','sw','w']){let handle=document.createElement('div');handle.className='resize';handle.dataset.dir=dir;el.append(handle)}}el.onpointerdown=e=>{if(state.livePreview||e.button!==0)return;e.preventDefault();let dir=e.target.closest('.resize')?.dataset.dir||'';state.selected=f.id;updatePanel();const sx=e.clientX,sy=e.clientY,ox=f.x,oy=f.y,ow=f.w,oh=f.h;const move=ev=>{let dx=(ev.clientX-sx)/state.scale,dy=(ev.clientY-sy)/state.scale;let left=ox,top=oy,right=ox+ow,bottom=oy+oh;const minSize=12;if(dir){if(dir.includes('w'))left=clamp(ox+dx,0,right-minSize);if(dir.includes('e'))right=clamp(ox+ow+dx,left+minSize,state.pageW);if(dir.includes('n'))top=clamp(oy+dy,0,bottom-minSize);if(dir.includes('s'))bottom=clamp(oy+oh+dy,top+minSize,state.pageH);f.x=left;f.y=top;f.w=right-left;f.h=bottom-top}else{f.x=clamp(ox+dx,0,Math.max(0,state.pageW-f.w));f.y=clamp(oy+dy,0,Math.max(0,state.pageH-f.h))}el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px'};const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);drawFields();updatePanel()};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);drawFieldsSelection(f.id)};box.append(el)});$('fieldList').innerHTML='';state.fields.forEach(f=>{let div=document.createElement('div');div.className='fieldBtn'+(f.id===state.selected?' active':'');div.textContent=f.name+' · '+(f.col||'ค่าคงที่');div.onclick=()=>{state.selected=f.id;updatePanel();drawFields()};$('fieldList').append(div)})}
+function drawFields(){let box=$('items');box.innerHTML='';let row=firstRow();state.fields.forEach(f0=>{const f=ruleColored(f0);let el=document.createElement('div');el.className='item'+(f.id===state.selected&&!state.livePreview?' selected':'');el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px';if(f.type==='text'){el.classList.add('text-field');let inner=document.createElement('div');inner.className='text-inner';inner.style.textAlign=f.align;let val=getValue(f,row)||'ข้อความว่าง';let lines=layoutText(val,ruleColored(f), (t,size)=>measureTextField(f,t,size));let size=lines.size*state.scale;inner.style.font=`${size}px "${f.previewFamily||f.family}",sans-serif`;inner.style.letterSpacing=((f.tracking||0)*state.scale)+'px';inner.style.color=ruleColored(f).color;inner.style.lineHeight=String(f.leading||1.15);for(let line of lines.lines){let span=document.createElement('div');span.textContent=line;inner.append(span)}el.append(inner)}else{let code=getValue(f,row);if(window.bwipjs&&code){try{let png=makeCodeCanvas(ruleColored(f),code);let img=document.createElement('img');img.src=png.toDataURL();if(f.type==='barcode'){el.classList.add('barcode-field');img.className='barcode-bars';if(f.showText){const caption=document.createElement('div');caption.className='barcode-caption';caption.textContent=code;const labelPt=Math.min(15,Math.max(9,f.h*.23));caption.style.height=(labelPt*state.scale)+'px';caption.style.fontSize=(Math.min(11,Math.max(7,f.h*.16))*state.scale)+'px';caption.style.color=ruleColored(f).codeColor||'#000000';el.append(img,caption)}else el.append(img)}else el.append(img)}catch(ex){el.textContent='⚠ '+ex.message}}else el.textContent=f.type==='qr'?'QR CODE':'BARCODE';}if(f.id===state.selected&&!state.livePreview){for(const dir of ['nw','n','ne','e','se','s','sw','w']){let handle=document.createElement('div');handle.className='resize';handle.dataset.dir=dir;el.append(handle)}}el.onpointerdown=e=>{if(state.livePreview||e.button!==0)return;e.preventDefault();let dir=e.target.closest('.resize')?.dataset.dir||'';state.selected=f.id;updatePanel();const sx=e.clientX,sy=e.clientY,ox=f.x,oy=f.y,ow=f.w,oh=f.h;const move=ev=>{let dx=(ev.clientX-sx)/state.scale,dy=(ev.clientY-sy)/state.scale;let left=ox,top=oy,right=ox+ow,bottom=oy+oh;const minSize=12;if(dir){if(dir.includes('w'))left=clamp(ox+dx,0,right-minSize);if(dir.includes('e'))right=clamp(ox+ow+dx,left+minSize,state.pageW);if(dir.includes('n'))top=clamp(oy+dy,0,bottom-minSize);if(dir.includes('s'))bottom=clamp(oy+oh+dy,top+minSize,state.pageH);f.x=left;f.y=top;f.w=right-left;f.h=bottom-top}else{f.x=clamp(ox+dx,0,Math.max(0,state.pageW-f.w));f.y=clamp(oy+dy,0,Math.max(0,state.pageH-f.h))}el.style.left=f.x*state.scale+'px';el.style.top=f.y*state.scale+'px';el.style.width=f.w*state.scale+'px';el.style.height=f.h*state.scale+'px'};const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);drawFields();updatePanel()};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);drawFieldsSelection(f.id)};box.append(el)});$('fieldList').innerHTML='';state.fields.forEach(f=>{let div=document.createElement('div');div.className='fieldBtn'+(f.id===state.selected?' active':'');div.textContent=f.name+' · '+(f.col||'ค่าคงที่');div.onclick=()=>{state.selected=f.id;updatePanel();drawFields()};$('fieldList').append(div)})}
 function drawFieldsSelection(id){document.querySelectorAll('.item').forEach((el,i)=>el.classList.toggle('selected',state.fields[i].id===id))}
 function makeCodeCanvas(f,value){let canvas=document.createElement('canvas');let opts={bcid:f.type==='qr'?'qrcode':f.standard,text:safe(value),scale:4,includetext:false};if(f.type==='qr'){opts.eclevel='M';opts.padding=0}else{opts.height=14*(f.barPct/100);opts.paddingwidth=0;opts.paddingheight=0}opts.barcolor=(f.codeColor||'#000000').replace('#','');opts.textcolor=opts.barcolor;bwipjs.toCanvas(canvas,opts);return canvas}
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)}
@@ -347,7 +347,10 @@ drawFields=function(){
  refreshDataDiagnostics();
  const items=document.querySelectorAll('#items .item');
  state.fields.forEach((field,index)=>{
-  if(field.type!=='text'||!field.boxEnabled)return;
+  if(field.type!=='text')return;
+  const base=field;
+  field=ruleColored(base);
+  if(!field.boxEnabled)return;
   const item=items[index];
   const inner=item?.querySelector('.text-inner');
   if(!inner)return;
@@ -355,7 +358,7 @@ drawFields=function(){
   const value=getValue(field,firstRow())||'ข้อความว่าง';
   const laid=layoutText(value,field,(text,size)=>measureTextField(field,text,size));
   const geometry=textBlockGeometry(field,laid,(text,size)=>measureTextField(field,text,size));
-  const colors=ruleBoxColorsForField(resolvePageRoute(firstRow(),state.livePreview?state.livePageNum:num($('rowIndex').value,1)),field);
+  const colors={boxColor:field.boxColor,boxFillColor:field.boxFillColor};
   const color=/^#[\da-f]{6}$/i.test(colors.boxColor||field.boxColor||'')?(colors.boxColor||field.boxColor):'#333333';
   const width=textBoxStrokeWidth(field);
   inner.style.backgroundColor=colors.boxFillColor||'transparent';
@@ -840,6 +843,9 @@ async function applyLayoutData(layout,{restored=false}={}){
   });
   state.conditionRules=Array.isArray(layout.pageRules)?layout.pageRules:[];
   state.strictRules=!!layout.strictRules;
+  state.layoutSources=layout.sources||null;
+  const wantedSheet=state.layoutSources?.data?.sheet;
+  if(wantedSheet&&state.book?.SheetNames.includes(wantedSheet)&&$('sheetSelect').value!==wantedSheet){$('sheetSelect').value=wantedSheet;readSheet()}
   for(const rule of state.conditionRules){
    if(Array.isArray(rule.boxColors)){
     for(const entry of rule.boxColors){
@@ -1094,7 +1100,9 @@ async function preflightRows(entries){
  let checked=0;
  for(let rowIndex=0;rowIndex<entries.length;rowIndex++){
   const {row,rowNumber}=entries[rowIndex];
-  for(const field of state.fields){
+  const route=resolvePageRoute(row,rowNumber);
+  for(const baseField of state.fields){
+   const field=ruleFieldColors(baseField,route);
    const value=getValue(field,row);
    if(!value){
     if(field.col)addPreflightIssue(summary,'warnings',rowNumber,field,'ไม่มีข้อมูลในคอลัมน์ที่เลือก (ช่องนี้จะเว้นว่าง)');
@@ -1232,28 +1240,61 @@ function resolvePageRoute(row,rowNumber){
   if(!field)return {error:`แถว ${rowNumber}: ไม่พบช่องในเงื่อนไขข้อ ${index+1} กรุณาเลือกช่องใหม่`};
   if(seen.has(String(field.id)))return {error:`แถว ${rowNumber}: ช่อง ${field.name} ถูกกำหนดสีซ้ำในเงื่อนไขข้อ ${index+1}`};
   seen.add(String(field.id));
-  if([entry.border,entry.fill,entry.text,entry.code].some(color=>color!=null&&!/^#[\da-f]{6}$/i.test(color)))return {error:`แถว ${rowNumber}: สีกรอบของช่อง ${field.name} ไม่ถูกต้อง`};
+  normalizeRuleEntry(entry,field);
+  if(['w','h','fontSize'].some(key=>entry.overrides[key]!=null&&!(Number(entry.overrides[key])>0)))return {error:`แถว ${rowNumber}: ขนาดของช่อง ${field.name} ในเงื่อนไขข้อ ${index+1} ไม่ถูกต้อง`};
+  if(['color','boxColor','boxFillColor','codeColor'].map(key=>entry.overrides[key]).some(color=>color!=null&&!/^#[\da-f]{6}$/i.test(color)))return {error:`แถว ${rowNumber}: สีกรอบของช่อง ${field.name} ไม่ถูกต้อง`};
   boxColors.push(entry);
  }
  return {page,boxColors,ruleIndex:index};
 }
 function ruleBoxColorsForField(route,field){
- const entry=route.boxColors?.find(item=>String(item.fieldId)===String(field.id));
+ const shown=ruleFieldColors(field,route);
  const colors={};
- if(entry?.border!=null)colors.boxColor=entry.border;
- if(entry?.fill!=null)colors.boxFillColor=entry.fill;
+ if(shown.boxColor!=null)colors.boxColor=shown.boxColor;
+ if(shown.boxFillColor!=null)colors.boxFillColor=shown.boxFillColor;
  return colors;
 }
 // Field copy with the colors set by the matching rule (text, box, barcode/QR).
 function previewRoute(){return resolvePageRoute(firstRow(),state.livePreview?state.livePageNum:num($('rowIndex').value,1))}
+const OVERRIDE_KEYS=['col','static','x','y','w','h','fontSize','tracking','leading','color','align','overflow','boxEnabled','boxColor','boxFillColor','boxWidth','boxPadding','codeColor','standard','showText','quiet'];
+// Older layouts stored rule colors as text/border/fill/code keys; convert them to overrides.
+function normalizeRuleEntry(entry,field){
+ if(!entry||entry.overrides)return entry;
+ const overrides={};
+ if(entry.text!=null)overrides.color=entry.text;
+ if(entry.code!=null)overrides.codeColor=entry.code;
+ if(entry.noBox)overrides.boxEnabled=false;
+ else if(entry.border!=null||entry.fill!=null){
+  if(!field||!field.boxEnabled||field.type!=='text')overrides.boxEnabled=true;
+  if(entry.border!=null)overrides.boxColor=entry.border;
+  else if(field&&!field.boxEnabled)overrides.boxColor=entry.fill;
+  if(entry.fill!=null)overrides.boxFillColor=entry.fill;
+  if(entry.border!=null&&Number(entry.borderWidth)>0)overrides.boxWidth=Number(entry.borderWidth);
+ }
+ for(const key of ['text','border','fill','code','borderWidth','noBox'])delete entry[key];
+ entry.overrides=overrides;
+ return entry;
+}
 function ruleFieldColors(field,route=previewRoute()){
  const entry=route?.boxColors?.find(item=>String(item.fieldId)===String(field.id));
  if(!entry)return field;
+ normalizeRuleEntry(entry,field);
+ return {...field,...entry.overrides};
+}
+function legacyRuleFieldColors(field,entry){
  const colored={...field};
  if(field.type==='text'){
   if(entry.text!=null)colored.color=entry.text;
-  if(entry.border!=null)colored.boxColor=entry.border;
-  if(entry.fill!=null)colored.boxFillColor=entry.fill;
+  if(entry.noBox){
+   colored.boxEnabled=false;
+  }else if(entry.border!=null||entry.fill!=null){
+   // Show the box for matching rows even when the field itself has no box.
+   colored.boxEnabled=true;
+   if(entry.border!=null)colored.boxColor=entry.border;
+   else if(!field.boxEnabled)colored.boxColor=entry.fill; // fill only: border blends with fill
+   if(entry.fill!=null)colored.boxFillColor=entry.fill;
+   if(entry.border!=null&&Number(entry.borderWidth)>0)colored.boxWidth=Number(entry.borderWidth);
+  }
  }else if(entry.code!=null){
   colored.codeColor=entry.code;
  }
@@ -1264,13 +1305,8 @@ const ruleColorKeys={
  barcode:[['code','สีบาร์โค้ด',field=>field.codeColor||'#000000']],
  qr:[['code','สี QR',field=>field.codeColor||'#000000']]
 };
-function enableBoxForColorEntry(entry){
- const field=state.fields.find(item=>String(item.id)===String(entry.fieldId));
- if(field&&field.type==='text'&&(entry.border!=null||entry.fill!=null)&&!field.boxEnabled){
-  field.boxEnabled=true;
-  updatePanel();
- }
-}
+// Rules no longer switch on the field's own box: the rule controls the box per row.
+function enableBoxForColorEntry(){}
 function uniqueColumnValues(column,limit=300){
  const values=new Set();
  for(const row of state.rows){
@@ -1375,51 +1411,70 @@ function renderConditionRules(){
   const colorList=document.createElement('div');
   const boxColors=Array.isArray(rule.boxColors)?rule.boxColors:(rule.boxColors=[]);
   boxColors.forEach((entry,colorIndex)=>{
+   const target=state.fields.find(field=>String(field.id)===String(entry.fieldId));
+   normalizeRuleEntry(entry,target);
+   const editing=state.ruleEdit&&state.ruleEdit.entry===entry;
    const line=document.createElement('div');
-   line.className='rule-line rule-color';
+   line.className='rule-line rule-color'+(editing?' editing':'');
    const fieldSelect=document.createElement('select');
-   fieldSelect.setAttribute('aria-label',`ช่องที่เปลี่ยนสี ${colorIndex+1} เงื่อนไข ${index+1}`);
+   fieldSelect.setAttribute('aria-label',`ช่องที่เปลี่ยน ${colorIndex+1} เงื่อนไข ${index+1}`);
    fieldSelect.add(new Option('เลือกช่อง',''));
    state.fields.forEach(field=>fieldSelect.add(new Option(field.name,field.id)));
-   const target=state.fields.find(field=>String(field.id)===String(entry.fieldId));
    if(entry.fieldId!=null&&entry.fieldId!==''&&!target)fieldSelect.add(new Option('ไม่พบช่องเดิม กรุณาเลือกใหม่',entry.fieldId));
    fieldSelect.value=entry.fieldId==null?'':String(entry.fieldId);
+   fieldSelect.disabled=!!editing;
    fieldSelect.onchange=()=>{
     entry.fieldId=fieldSelect.value||null;
-    const chosen=state.fields.find(field=>String(field.id)===String(entry.fieldId));
-    // Keep only the color keys that apply to the new field type; turn on its main color.
-    const keys=chosen?ruleColorKeys[chosen.type]||[]:[];
-    for(const key of ['text','border','fill','code'])if(!keys.some(([k])=>k===key))entry[key]=null;
-    if(chosen&&!keys.some(([key])=>entry[key]!=null))entry[keys[0][0]]=keys[0][2](chosen);
-    enableBoxForColorEntry(entry);renderConditionRules();drawPage();
+    entry.overrides={};
+    renderConditionRules();drawPage();
+    if(entry.fieldId)startRuleOverrideEdit(index,colorIndex);
    };
-   line.append(ruleText('และเปลี่ยนสี'),fieldSelect);
-   for(const [key,label,currentColor] of target?ruleColorKeys[target.type]||[]:[]){
-    const defaultColor=currentColor(target);
-    const toggleLabel=document.createElement('label');
-    toggleLabel.className='rule-color-toggle';
-    const toggle=document.createElement('input');
-    toggle.type='checkbox';
-    toggle.checked=entry[key]!=null;
-    toggle.setAttribute('aria-label',`เปลี่ยนสี${label} ${colorIndex+1} เงื่อนไข ${index+1}`);
-    const color=document.createElement('input');
-    color.type='color';
-    color.value=/^#[\da-f]{6}$/i.test(entry[key]||'')?entry[key]:defaultColor;
-    color.disabled=!toggle.checked;
-    color.setAttribute('aria-label',`ค่าสี${label} ${colorIndex+1} เงื่อนไข ${index+1}`);
-    toggle.onchange=()=>{entry[key]=toggle.checked?color.value:null;color.disabled=!toggle.checked;enableBoxForColorEntry(entry);drawPage()};
-    color.oninput=()=>{entry[key]=color.value;scheduleRuleRedraw()};
-    toggleLabel.append(toggle,document.createTextNode(' '+label+' '),color);
-    line.append(toggleLabel);
+   const edit=document.createElement('button');
+   edit.type='button';
+   edit.className='rule-edit-button'+(editing?' primary':'');
+   edit.textContent=editing?'เสร็จ':'แก้ไขค่า';
+   edit.title=editing?'จบการแก้ไขค่าของช่องนี้':'ปรับค่าของช่องนี้ในแผงคุณสมบัติ ใช้เฉพาะแถวที่ตรงเงื่อนไข';
+   edit.disabled=!target;
+   edit.onclick=()=>editing?finishRuleOverrideEdit():startRuleOverrideEdit(index,colorIndex);
+   const removeEntry=document.createElement('button');
+   removeEntry.type='button';
+   removeEntry.textContent='✕';
+   removeEntry.title='เลิกเปลี่ยนค่าช่องนี้';
+   removeEntry.className='rule-icon';
+   removeEntry.onclick=()=>{if(editing)finishRuleOverrideEdit({silent:true});boxColors.splice(colorIndex,1);renderConditionRules();drawPage()};
+   line.append(ruleText('และเปลี่ยน'),fieldSelect,edit,removeEntry);
+   const chips=document.createElement('div');
+   chips.className='rule-chips';
+   const keys=Object.keys(entry.overrides||{});
+   if(!keys.length){
+    const empty=document.createElement('span');
+    empty.className='hint';
+    empty.textContent=target?(editing?'ปรับค่าในแผงคุณสมบัติ (แท็บช่องข้อมูล) ค่าที่เปลี่ยนจะแสดงที่นี่':'ยังไม่ได้เปลี่ยนค่า • กด "แก้ไขค่า"'):'เลือกช่องที่ต้องการเปลี่ยน';
+    chips.append(empty);
    }
-   const removeColor=document.createElement('button');
-   removeColor.type='button';
-   removeColor.textContent='✕';
-   removeColor.title='เลิกเปลี่ยนสีช่องนี้';
-   removeColor.className='rule-icon';
-   removeColor.onclick=()=>{boxColors.splice(colorIndex,1);renderConditionRules();drawPage()};
-   line.append(removeColor);
-   colorList.append(line);
+   for(const key of keys){
+    const chip=document.createElement('span');
+    chip.className='rule-chip';
+    const value=entry.overrides[key];
+    if(typeof value==='string'&&/^#[\da-f]{6}$/i.test(value)){
+     const swatch=document.createElement('i');
+     swatch.style.background=value;
+     chip.append(swatch);
+    }
+    chip.append(document.createTextNode(overrideChipText(key,value,target)));
+    const clear=document.createElement('button');
+    clear.type='button';
+    clear.textContent='×';
+    clear.title='ใช้ค่าปกติของช่อง';
+    clear.onclick=()=>{
+     delete entry.overrides[key];
+     if(editing&&state.ruleEdit){state.ruleEdit.copy[key]=state.ruleEdit.base[key];updatePanel()}
+     renderConditionRules();drawPage();
+    };
+    chip.append(clear);
+    chips.append(chip);
+   }
+   colorList.append(line,chips);
   });
   const addColor=document.createElement('button');
   addColor.type='button';
@@ -1428,9 +1483,9 @@ function renderConditionRules(){
   addColor.disabled=!state.fields.length;
   addColor.onclick=()=>{
    const only=state.fields.length===1?state.fields[0]:null;
-   const entry={fieldId:only?only.id:null,text:null,border:null,fill:null,code:null};
-   if(only){const [key,,current]=ruleColorKeys[only.type][0];entry[key]=current(only)}
-   boxColors.push(entry);enableBoxForColorEntry(entry);renderConditionRules();drawPage();
+   boxColors.push({fieldId:only?only.id:null,overrides:{}});
+   renderConditionRules();
+   if(only)startRuleOverrideEdit(index,boxColors.length-1);
   };
   const stat=document.createElement('div');
   stat.className='rule-stat';
@@ -1466,8 +1521,8 @@ drawPage=async function(){
   const page=await state.pdfJs.getPage(pageNumber);
   if(token!==editorPageRenderToken)return;
   const native=page.getViewport({scale:1});
-  const available=Math.max(320,Math.min(1200,document.querySelector('.workspace').clientWidth-42));
-  const scale=Math.min(1.55,available/native.width,fitHeight()/native.height);
+  const available=Math.max(320,Math.min(1200,document.querySelector('.workspace').offsetWidth-60));
+  const scale=Math.min(1.55,available/native.width,fitHeight()/native.height)*(state.zoom||1);
   const viewport=page.getViewport({scale});
   const rendered=document.createElement('canvas');
   rendered.width=Math.round(viewport.width);
@@ -1518,11 +1573,20 @@ function cachedBase64(bytes){
  if(!base64Cache.has(bytes))base64Cache.set(bytes,bytesToBase64(bytes));
  return base64Cache.get(bytes);
 }
-function buildLayout(){
+function layoutSources(){
+ const pdf=state.loadedFiles?.pdf,data=state.loadedFiles?.data;
+ return {
+  pdf:state.pdfBytes&&pdf?{name:pdf.name,pages:state.pdfJs?.numPages||null}:(state.layoutSources?.pdf||null),
+  data:state.rows.length&&data?{name:data.name,sheet:$('sheetSelect').value||'',columns:[...state.cols]}:(state.layoutSources?.data||null)
+ };
+}
+// The layout file stores placement, rules and file/font NAMES only (small file).
+// embedFonts=true is used only for the browser's own autosave.
+function buildLayout({embedFonts=false}={}){
  const fonts=[],fontIndex=new Map();
  const fields=state.fields.map(({fontBytes,_measureFace,previewFamily,...rest})=>{
   const field={...rest};
-  if(field.type==='text'&&fontBytes){
+  if(embedFonts&&field.type==='text'&&fontBytes){
    if(!fontIndex.has(fontBytes)){
     fontIndex.set(fontBytes,fonts.length);
     fonts.push({family:field.family||'',label:field.fontLabel||field.family||'',data:cachedBase64(fontBytes)});
@@ -1531,13 +1595,18 @@ function buildLayout(){
   }
   return field;
  });
- return {version:2,fields,fonts,page:$('pageNum').value,pageRules:state.conditionRules||[],strictRules:!!state.strictRules};
+ const fontNames=[...new Set(state.fields.filter(field=>field.type==='text'&&field.family).map(field=>field.family))];
+ const layout={version:3,sources:layoutSources(),fontNames,fields,page:$('pageNum').value,pageRules:state.conditionRules||[],strictRules:!!state.strictRules};
+ if(fonts.length)layout.fonts=fonts;
+ return layout;
 }
 $('saveLayout').onclick=()=>{
  const layout=buildLayout();
- download(new Blob([JSON.stringify(layout,null,2)],{type:'application/json'}),'pdf-bulk-layout.json');
- const missing=state.fields.filter(field=>field.type==='text'&&!field.fontBytes).length;
- status(`บันทึก Layout แล้ว • ฝังฟอนต์ ${layout.fonts.length} ไฟล์`+(missing?` • มี ${missing} ช่องข้อความที่ยังไม่ได้เลือกฟอนต์`:''));
+ const blob=new Blob([JSON.stringify(layout,null,2)],{type:'application/json'});
+ download(blob,'pdf-bulk-layout.json');
+ const refs=[layout.sources.pdf&&`PDF: ${layout.sources.pdf.name}`,layout.sources.data&&`ข้อมูล: ${layout.sources.data.name}`,layout.fontNames.length&&`ฟอนต์: ${layout.fontNames.join(', ')}`].filter(Boolean);
+ status(`บันทึก Layout แล้ว (${Math.max(1,Math.round(blob.size/1024))} KB)`+(refs.length?`
+อ้างอิง ${refs.join(' • ')}`:''));
 };
 
 // ---- Center-screen dialog when text fields still have no embeddable font ----
@@ -1619,12 +1688,14 @@ function renderLoadedFiles(){
  const items=[['pdf','PDF ต้นแบบ'],['data','ข้อมูล Excel/CSV'],['layout','Layout']];
  list.replaceChildren(...items.filter(([kind])=>kind!=='layout'||state.loadedFiles.layout).map(([kind,label])=>{
   const info=state.loadedFiles[kind];
+  const expected=kind!=='layout'?state.layoutSources?.[kind]?.name:null;
+  const differs=info&&expected&&info.name!==expected;
   const item=document.createElement('li');
-  item.className=info?'ok':'';
+  item.className=info?(differs?'ok differs':'ok'):(expected?'need':'');
   const mark=document.createElement('b');
-  mark.textContent=info?'✓':'○';
+  mark.textContent=info?'✓':expected?'!':'○';
   const text=document.createElement('span');
-  text.textContent=info?`${label}: ${info.name}${info.detail?` • ${info.detail}`:''}`:`${label}: ยังไม่ได้เลือก`;
+  text.textContent=info?`${label}: ${info.name}${info.detail?` • ${info.detail}`:''}${differs?` (Layout บันทึกไว้กับ ${expected})`:''}`:expected?`${label}: ต้องเปิด ${expected}`:`${label}: ยังไม่ได้เลือก`;
   item.append(mark,text);
   return item;
  }));
@@ -1778,7 +1849,7 @@ function scheduleAutosave(){
  if(!autosaveReady||!window.indexedDB)return;
  clearTimeout(autosaveTimer);
  autosaveTimer=setTimeout(()=>{
-  layoutMemory.set({...buildLayout(),savedAt:Date.now()}).catch(error=>console.warn('Autosave failed',error));
+  layoutMemory.set({...buildLayout({embedFonts:true}),savedAt:Date.now()}).catch(error=>console.warn('Autosave failed',error));
  },800);
 }
 const drawFieldsBeforeAutosave=drawFields;
@@ -1979,4 +2050,639 @@ loadFiles=async function(files){
  if(!hadBoth&&state.pdfBytes&&state.rows.length)showSideTab('fields');
 };
 drawPage();
+
+// ---- Zoom & pan for the work area ----
+state.zoom=1; // 1 = fit the whole page
+const ZOOM_MIN=0.25,ZOOM_MAX=8;
+const viewBar=document.createElement('div');
+viewBar.id='viewBar';
+viewBar.className='view-bar';
+viewBar.innerHTML='<div class="zoom-group" role="group" aria-label="ซูม"><button type="button" id="zoomOut" title="ซูมออก (Ctrl −)" aria-label="ซูมออก">−</button><button type="button" id="zoomLabel" title="คลิกเพื่อพอดีหน้า" aria-label="ระดับซูม">100%</button><button type="button" id="zoomIn" title="ซูมเข้า (Ctrl +)" aria-label="ซูมเข้า">+</button><button type="button" id="zoomFit" title="พอดีหน้า (Ctrl 0)">พอดีหน้า</button><button type="button" id="zoomActual" title="ขนาดจริง 100%">100%</button></div>';
+$('rowNav').before(viewBar);
+viewBar.prepend($('rowNav'));
+const zoomStyle=document.createElement('style');
+zoomStyle.textContent=`
+.workspace{align-items:safe center}
+#editWorkspace{align-items:safe center;width:max-content;min-width:100%}
+#editWorkspace>.view-bar{align-self:flex-start}
+.view-bar{position:sticky;top:0;left:0;z-index:12;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;width:100%;padding:6px 8px;background:#0d1620e6;backdrop-filter:blur(6px);border-bottom:1px solid #304355}
+.view-bar .row-nav{margin:0}
+.zoom-group{display:flex;align-items:center;gap:4px}
+.zoom-group button{width:auto;min-width:34px;margin:0;padding:5px 9px}
+#zoomLabel{min-width:62px;font-variant-numeric:tabular-nums}
+#sheetWrap{margin:0 auto}
+.workspace.panning,.workspace.panning *{cursor:grabbing!important}
+.workspace.pan-ready #sheetWrap,.workspace.pan-ready #sheetWrap *{cursor:grab!important}
+`;
+document.head.append(zoomStyle);
+const workPane=document.querySelector('.workspace');
+// Keep the toolbar as wide as the visible pane so it stays put while panning sideways.
+function fitViewBar(){const cs=getComputedStyle(workPane);viewBar.style.width=Math.max(0,workPane.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))+'px'}
+window.addEventListener('resize',fitViewBar);
+function updateZoomLabel(){
+ fitViewBar();
+ // Percent of real size: 1 pt drawn as 1 CSS px * (96/72) is "100%".
+ const percent=Math.round(state.scale/(96/72)*100);
+ $('zoomLabel').textContent=percent+'%';
+ $('zoomOut').disabled=state.zoom<=ZOOM_MIN+1e-6;
+ $('zoomIn').disabled=state.zoom>=ZOOM_MAX-1e-6;
+ $('zoomFit').classList.toggle('primary',Math.abs(state.zoom-1)<1e-6);
+}
+let zoomAnchor=null;
+async function setZoom(next,anchor){
+ const zoom=clamp(next,ZOOM_MIN,ZOOM_MAX);
+ if(Math.abs(zoom-state.zoom)<1e-6&&!anchor?.force)return;
+ // Remember which page point sits under the anchor (mouse or pane center).
+ const wrapRect=$('sheetWrap').getBoundingClientRect(),paneRect=workPane.getBoundingClientRect();
+ const clientX=anchor?.x??paneRect.left+paneRect.width/2,clientY=anchor?.y??paneRect.top+paneRect.height/2;
+ zoomAnchor={clientX,clientY,rx:(clientX-wrapRect.left)/Math.max(1,wrapRect.width),ry:(clientY-wrapRect.top)/Math.max(1,wrapRect.height)};
+ state.zoom=zoom;
+ await drawPage();
+}
+function restoreZoomAnchor(){
+ if(!zoomAnchor)return;
+ const {clientX,clientY,rx,ry}=zoomAnchor;
+ zoomAnchor=null;
+ const rect=$('sheetWrap').getBoundingClientRect();
+ workPane.scrollLeft+=rect.left+rx*rect.width-clientX;
+ workPane.scrollTop+=rect.top+ry*rect.height-clientY;
+}
+const drawPageBeforeZoom=drawPage;
+let zoomDrawSeq=0;
+drawPage=async function(...args){
+ const call=++zoomDrawSeq;
+ const result=await drawPageBeforeZoom.apply(this,args);
+ // Only the latest call actually renders (older ones are superseded).
+ if(call===zoomDrawSeq)restoreZoomAnchor();
+ updateZoomLabel();
+ return result;
+};
+$('pageNum').onchange=drawPage;
+$('rowIndex').oninput=drawPage;
+const zoomStep=1.25;
+$('zoomIn').onclick=()=>setZoom(state.zoom*zoomStep);
+$('zoomOut').onclick=()=>setZoom(state.zoom/zoomStep);
+$('zoomFit').onclick=()=>setZoom(1);
+$('zoomLabel').onclick=()=>setZoom(1);
+$('zoomActual').onclick=()=>{const fit=state.scale/state.zoom;setZoom((96/72)/fit)};
+// Ctrl/⌘ + wheel (and trackpad pinch) zooms around the pointer.
+workPane.addEventListener('wheel',event=>{
+ if(!event.ctrlKey&&!event.metaKey)return;
+ event.preventDefault();
+ const factor=Math.exp(-event.deltaY*0.0025);
+ setZoom(state.zoom*factor,{x:event.clientX,y:event.clientY});
+},{passive:false});
+document.addEventListener('keydown',event=>{
+ if(!(event.ctrlKey||event.metaKey)||event.altKey)return;
+ if(event.key==='+'||event.key==='='){event.preventDefault();setZoom(state.zoom*zoomStep)}
+ else if(event.key==='-'||event.key==='_'){event.preventDefault();setZoom(state.zoom/zoomStep)}
+ else if(event.key==='0'){event.preventDefault();setZoom(1)}
+});
+// Pan: hold Space and drag, or drag with the middle mouse button.
+let spaceHeld=false,panState=null;
+const typingTarget=target=>target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+document.addEventListener('keydown',event=>{
+ if(event.code!=='Space'||typingTarget(event.target)||event.target.closest?.('button,[role="button"]'))return;
+ event.preventDefault();
+ if(!spaceHeld){spaceHeld=true;workPane.classList.add('pan-ready')}
+});
+document.addEventListener('keyup',event=>{
+ if(event.code!=='Space')return;
+ spaceHeld=false;workPane.classList.remove('pan-ready');
+});
+window.addEventListener('blur',()=>{spaceHeld=false;workPane.classList.remove('pan-ready')});
+workPane.addEventListener('pointerdown',event=>{
+ if(!(event.button===1||(event.button===0&&spaceHeld)))return;
+ event.preventDefault();
+ event.stopPropagation();
+ panState={x:event.clientX,y:event.clientY,left:workPane.scrollLeft,top:workPane.scrollTop,id:event.pointerId};
+ workPane.classList.add('panning');
+ workPane.setPointerCapture?.(event.pointerId);
+},true);
+workPane.addEventListener('pointermove',event=>{
+ if(!panState)return;
+ event.preventDefault();
+ event.stopPropagation();
+ workPane.scrollLeft=panState.left-(event.clientX-panState.x);
+ workPane.scrollTop=panState.top-(event.clientY-panState.y);
+},true);
+const endPan=event=>{
+ if(!panState)return;
+ event.stopPropagation();
+ workPane.releasePointerCapture?.(panState.id);
+ panState=null;
+ workPane.classList.remove('panning');
+};
+workPane.addEventListener('pointerup',endPan,true);
+workPane.addEventListener('pointercancel',endPan,true);
+workPane.addEventListener('auxclick',event=>{if(event.button===1)event.preventDefault()});
+$('editorHint').textContent+=' • Ctrl+ล้อเมาส์ ซูม • กด Space ค้างแล้วลาก เลื่อนดู';
+updateZoomLabel();
+
+// ---- Modern theme: consistent controls, scrollbars and number steppers ----
+const themeStyle=document.createElement('style');
+themeStyle.id='modernTheme';
+themeStyle.textContent=`
+:root{
+ --bg:#0b131c;--panel:#131f2b;--panel-2:#182736;--field:#1c2d3d;--field-hover:#223649;
+ --line:#2a3d50;--line-strong:#3a5266;--text:#e8eef4;--muted:#94a7b9;
+ --accent:#b8f36b;--accent-ink:#13210f;--accent-soft:#b8f36b26;--danger:#ff6b6b;
+ --radius:10px;--radius-sm:8px;--ease:.16s cubic-bezier(.2,.7,.3,1);
+ color-scheme:dark;accent-color:var(--accent);
+}
+:root{font-family:'Segoe UI Variable','Segoe UI',system-ui,'Noto Sans Thai',sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(180deg,#132131,#0f1a26);border-bottom:1px solid var(--line);padding:12px 22px}
+h1{letter-spacing:.2px}
+.pill{background:var(--accent-soft);color:var(--accent);border:1px solid #b8f36b40;font-size:11px;font-weight:600}
+main.two-pane{gap:12px;padding:12px}
+.sidebar{background:var(--panel);border-color:var(--line);border-radius:14px;box-shadow:0 10px 30px #0006}
+.side-tabs{background:var(--panel);border-color:var(--line);padding:6px;gap:4px}
+.side-tab{border-radius:var(--radius-sm);border-bottom:0;padding:8px 4px;transition:background var(--ease),color var(--ease)}
+.side-tab.active{background:var(--field);box-shadow:inset 0 -2px 0 var(--accent)}
+.side-footer{background:var(--panel-2);border-color:var(--line)}
+.workspace,section.workspace{background:radial-gradient(circle at 50% 0,#14212e,#0b131c 70%);border-color:var(--line);border-radius:14px}
+.view-bar{background:#0f1a26d9;border:1px solid var(--line);border-radius:12px;margin-top:6px;box-shadow:0 6px 18px #0005}
+#sheetWrap{border-radius:4px;box-shadow:0 18px 50px #000a,0 0 0 1px #ffffff14}
+h2,h3{letter-spacing:.2px}
+h3{color:#d7e2ec;font-weight:650}
+label{color:#b9c8d6}
+.hint,small{color:var(--muted)}
+
+/* Text inputs, selects, buttons */
+input,select,button,textarea{border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--field);color:var(--text);transition:border-color var(--ease),background var(--ease),box-shadow var(--ease),transform var(--ease)}
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=file]),select,textarea{min-height:38px}
+input:hover,select:hover,textarea:hover{border-color:#4b6a82}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--field-hover)}
+input::placeholder{color:#6f8598}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b8f36b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+select option{background:#132232;color:var(--text)}
+button{background:var(--field);border-color:var(--line-strong);font-weight:550;cursor:pointer}
+button:hover:not(:disabled){background:var(--field-hover);border-color:#55768f}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent)}
+button.primary{background:linear-gradient(180deg,#c6f784,#a9e85a);border-color:#b8f36b;color:var(--accent-ink);box-shadow:0 4px 14px #b8f36b33}
+button.primary:hover:not(:disabled){background:linear-gradient(180deg,#d0fa94,#b4ef67);border-color:#c9f88c}
+#remove{background:#3a2328!important;border-color:#6b3a42!important;color:#ffc9c9}
+#remove:hover:not(:disabled){background:#4a2a31!important}
+
+/* Checkboxes */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-height:0;padding:0;margin:0 4px 0 0;border-radius:5px;border:1.5px solid #557089;background:var(--field);display:inline-grid;place-content:center;vertical-align:-4px;cursor:pointer;flex:none}
+input[type=checkbox]::before{content:'';width:10px;height:10px;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%);background:var(--accent-ink);transform:scale(0);transition:transform var(--ease)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked::before{transform:scale(1)}
+input[type=checkbox]:disabled{opacity:.45;cursor:not-allowed}
+
+/* Color swatches */
+input[type=color]{-webkit-appearance:none;appearance:none;padding:4px;cursor:pointer;min-height:38px}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:1px solid #ffffff30;border-radius:6px}
+input[type=color]::-moz-color-swatch{border:1px solid #ffffff30;border-radius:6px}
+input[type=color]:disabled{opacity:.4;cursor:not-allowed}
+.rule-color-toggle input[type=color]{min-height:0;width:34px;height:26px;padding:2px}
+.rule-width .num-field{width:74px}
+.rule-width input[type=number]{min-height:28px;padding:3px 30px 3px 8px}
+.rule-color-toggle input:disabled+*,.rule-color-toggle:has(input[type=checkbox]:disabled){opacity:.55}
+
+/* File inputs */
+input[type=file]{padding:6px;font-size:12px;color:var(--muted);cursor:pointer}
+input[type=file]::file-selector-button{margin-right:10px;border:1px solid var(--line-strong);border-radius:6px;background:var(--field-hover);color:var(--text);padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;transition:background var(--ease)}
+input[type=file]::file-selector-button:hover{background:#2a4258}
+
+/* Range sliders */
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;border:0;padding:0;height:22px;min-height:0;box-shadow:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--line-strong)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--accent);border:3px solid #13210f;box-shadow:0 0 0 1px var(--accent)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line-strong)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid #13210f}
+
+/* Number inputs: hide native spinners, use themed steppers */
+input[type=number]{-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num-field{position:relative;display:flex;align-items:stretch;width:100%}
+.num-field>input[type=number]{flex:1;min-width:0;width:100%;padding-right:34px}
+.num-steps{position:absolute;top:3px;right:3px;bottom:3px;width:26px;display:flex;flex-direction:column;gap:2px;opacity:.75;transition:opacity var(--ease)}
+.num-field:hover .num-steps,.num-field:focus-within .num-steps{opacity:1}
+.num-steps button{flex:1;min-width:0;width:100%;margin:0;padding:0;min-height:0;border:0;border-radius:5px;background:#ffffff0d;color:var(--muted);display:grid;place-items:center;line-height:0}
+.num-steps button:hover:not(:disabled){background:var(--accent-soft);color:var(--accent)}
+.num-steps button:active:not(:disabled){transform:none;background:var(--accent);color:var(--accent-ink)}
+.num-steps svg{width:10px;height:6px}
+.num-field input:disabled~.num-steps{display:none}
+
+/* Lists, cards, chips */
+.fieldBtn{background:var(--field);border-color:var(--line);border-radius:var(--radius-sm);padding:8px 10px;transition:border-color var(--ease),background var(--ease)}
+.fieldBtn:hover{background:var(--field-hover);border-color:#4b6a82}
+.fieldBtn.active{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.workflow li{background:var(--panel-2);border-color:var(--line);border-radius:var(--radius-sm)}
+.workflow li.current{background:#1b2f24;border-color:#b8f36b80}
+.drop-zone{background:var(--panel-2);border-color:#3f5a70;border-radius:12px;transition:border-color var(--ease),background var(--ease),transform var(--ease)}
+.drop-zone:hover,.drop-zone.dragging{background:#1b2f24;transform:translateY(-1px)}
+.rule-card{background:var(--panel-2);border-color:var(--line);border-radius:12px}
+.selection-tools{background:var(--panel-2);border-color:var(--line);border-radius:12px}
+.restore-prompt{border-radius:12px}
+
+/* Scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#3a5266 transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#33495c;border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#4d6b84;background-clip:padding-box;border:2px solid transparent}
+::-webkit-scrollbar-thumb:active{background:var(--accent);background-clip:padding-box;border:2px solid transparent}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+`;
+document.head.append(themeStyle);
+
+const stepIcon=dir=>`<svg viewBox="0 0 10 6" aria-hidden="true"><path d="${dir==='up'?'M1 5l4-4 4 4':'M1 1l4 4 4-4'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function stepNumber(input,direction){
+ if(input.disabled||input.readOnly)return;
+ const before=input.value;
+ try{direction>0?input.stepUp():input.stepDown()}
+ catch{const step=Number(input.step)||1;input.value=String((Number(input.value)||0)+direction*step)}
+ if(input.value===before)return;
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ input.dispatchEvent(new Event('change',{bubbles:true}));
+}
+function enhanceNumberInput(input){
+ if(input.dataset.stepper||input.hidden||input.type!=='number')return;
+ // Compact navigation boxes already have ◀ ▶ buttons next to them.
+ if(input.closest('.row-nav,.navPreview,#livePreviewNav,.num-field'))return;
+ input.dataset.stepper='1';
+ const wrap=document.createElement('div');
+ wrap.className='num-field';
+ input.before(wrap);
+ wrap.append(input);
+ const steps=document.createElement('div');
+ steps.className='num-steps';
+ for(const [dir,delta,label] of [['up',1,'เพิ่มค่า'],['down',-1,'ลดค่า']]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.tabIndex=-1;
+  button.setAttribute('aria-label',label);
+  button.innerHTML=stepIcon(dir);
+  // Press and hold to repeat.
+  let delay=null,repeat=null;
+  const stop=()=>{clearTimeout(delay);clearInterval(repeat);delay=repeat=null};
+  button.addEventListener('pointerdown',event=>{
+   if(event.button!==0)return;
+   event.preventDefault();
+   input.focus({preventScroll:true});
+   stepNumber(input,delta);
+   delay=setTimeout(()=>{repeat=setInterval(()=>stepNumber(input,delta),60)},380);
+  });
+  for(const type of ['pointerup','pointerleave','pointercancel'])button.addEventListener(type,stop);
+  steps.append(button);
+ }
+ wrap.append(steps);
+}
+document.querySelectorAll('input[type=number]').forEach(enhanceNumberInput);
+new MutationObserver(records=>{
+ for(const record of records)for(const node of record.addedNodes){
+  if(node.nodeType!==1)continue;
+  if(node.matches?.('input[type=number]'))enhanceNumberInput(node);
+  node.querySelectorAll?.('input[type=number]').forEach(enhanceNumberInput);
+ }
+}).observe(document.body,{childList:true,subtree:true});
+
+// ---- Layout file references: ask for the files a layout needs ----
+const requireStyle=document.createElement('style');
+requireStyle.textContent=`
+.loaded-files li.need{color:#ffb86b}
+.loaded-files li.need b{color:#ffb86b}
+.loaded-files li.differs span{color:#e8d38a}
+.require-dialog{position:fixed;inset:0;z-index:50;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+.require-dialog[hidden]{display:none!important}
+.require-box{background:var(--panel,#131f2b);color:var(--text,#e8eef4);border:1px solid var(--accent,#b8f36b);border-radius:14px;max-width:460px;width:100%;padding:20px;box-shadow:0 18px 50px #000a}
+.require-box h3{margin:0 0 8px;font-size:16px}
+.require-box p{margin:0 0 10px;line-height:1.5;color:var(--muted,#94a7b9);font-size:13px}
+.require-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;font-size:13px}
+.require-list li{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border:1px solid var(--line,#2a3d50);border-radius:8px;background:var(--panel-2,#182736)}
+.require-list li b{flex:none;width:16px;text-align:center}
+.require-list li.ok b{color:var(--accent,#b8f36b)}
+.require-list li.missing b,.require-list li.warn b{color:#ffb86b}
+.require-list li span{overflow-wrap:anywhere}
+.require-actions{display:flex;gap:8px;justify-content:flex-end}
+.require-actions button{width:auto;margin:0}
+`;
+document.head.append(requireStyle);
+const requireDialog=document.createElement('div');
+requireDialog.className='require-dialog';
+requireDialog.setAttribute('role','alertdialog');
+requireDialog.setAttribute('aria-modal','true');
+requireDialog.hidden=true;
+requireDialog.innerHTML='<div class="require-box"><h3 id="requireTitle">Layout นี้ต้องใช้ไฟล์ต่อไปนี้</h3><p id="requireIntro"></p><ul class="require-list" id="requireList"></ul><div class="require-actions"><button type="button" id="requireClose">ปิด</button><button type="button" id="requirePick" class="primary">เปิดไฟล์</button></div></div>';
+document.body.append(requireDialog);
+const hideRequireDialog=()=>{requireDialog.hidden=true};
+$('requireClose').onclick=hideRequireDialog;
+requireDialog.addEventListener('click',event=>{if(event.target===requireDialog)hideRequireDialog()});
+requireDialog.addEventListener('keydown',event=>{if(event.key==='Escape')hideRequireDialog()});
+$('requirePick').onclick=()=>{hideRequireDialog();showSideTab('files');$('anyFileInput').click()};
+
+// Columns used by fields and rules that the loaded data does not have.
+function missingLayoutColumns(){
+ if(!state.rows.length&&!state.cols.length)return [];
+ const has=name=>state.cols.some(column=>column.trim().toLocaleLowerCase()===safe(name).trim().toLocaleLowerCase());
+ const used=new Set([...state.fields.map(field=>field.col),...(state.conditionRules||[]).map(rule=>rule.column)].filter(Boolean));
+ return [...used].filter(name=>!has(name));
+}
+function layoutRequirements(){
+ const sources=state.layoutSources||{};
+ const items=[];
+ const pdfName=state.loadedFiles.pdf?.name,dataName=state.loadedFiles.data?.name;
+ if(sources.pdf){
+  if(!state.pdfBytes)items.push({state:'missing',text:`PDF ต้นแบบ: ${sources.pdf.name}${sources.pdf.pages?` (${sources.pdf.pages} หน้า)`:''} — ยังไม่ได้เปิด`});
+  else if(pdfName!==sources.pdf.name)items.push({state:'warn',text:`PDF ต้นแบบ: เปิด ${pdfName} อยู่ (Layout บันทึกไว้กับ ${sources.pdf.name})`});
+  else items.push({state:'ok',text:`PDF ต้นแบบ: ${pdfName}`});
+ }else if(!state.pdfBytes){
+  items.push({state:'missing',text:'PDF ต้นแบบ — ยังไม่ได้เปิด'});
+ }
+ if(sources.data){
+  const sheet=sources.data.sheet?` • ชีต ${sources.data.sheet}`:'';
+  if(!state.rows.length)items.push({state:'missing',text:`ข้อมูล: ${sources.data.name}${sheet} — ยังไม่ได้เปิด (ใช้ไฟล์ข้อมูลอื่นที่มีคอลัมน์เดียวกันได้)`});
+  else if(dataName!==sources.data.name)items.push({state:'ok',text:`ข้อมูล: ใช้ ${dataName} (Layout บันทึกไว้กับ ${sources.data.name})`});
+  else items.push({state:'ok',text:`ข้อมูล: ${dataName}${sheet}`});
+ }else if(!state.rows.length){
+  items.push({state:'missing',text:'ข้อมูล Excel/CSV — ยังไม่ได้เปิด'});
+ }
+ const columns=missingLayoutColumns();
+ if(columns.length)items.push({state:'missing',text:`ไม่พบคอลัมน์ในข้อมูลที่เปิด: ${columns.join(', ')}`});
+ const fonts=[...(state.pendingLayoutFonts||[])];
+ if(fonts.length)items.push({state:'warn',text:`ฟอนต์: ${fonts.join(', ')} — ระบบจะจับคู่จากเครื่องให้เมื่อกดเลือกฟอนต์หรือสร้าง PDF`});
+ return items;
+}
+function showLayoutRequirements({onlyIfMissing=true}={}){
+ const items=layoutRequirements();
+ const blocking=items.filter(item=>item.state==='missing');
+ if(onlyIfMissing&&!blocking.length)return false;
+ $('requireTitle').textContent=blocking.length?'เปิดไฟล์ให้ครบก่อนใช้ Layout นี้':'Layout พร้อมใช้งาน';
+ $('requireIntro').textContent=blocking.length
+  ?'Layout เก็บเฉพาะตำแหน่ง เงื่อนไข และชื่อไฟล์ ไม่ได้เก็บตัวไฟล์ไว้ กรุณาเปิดไฟล์ที่ยังขาด (ลากมาวางหรือกด "เปิดไฟล์") มิฉะนั้นจะสร้าง PDF ไม่ได้'
+  :'ไฟล์ที่ต้องใช้เปิดครบแล้ว';
+ $('requireList').replaceChildren(...items.map(item=>{
+  const li=document.createElement('li');
+  li.className=item.state;
+  const mark=document.createElement('b');
+  mark.textContent=item.state==='ok'?'✓':item.state==='warn'?'!':'○';
+  const text=document.createElement('span');
+  text.textContent=item.text;
+  li.append(mark,text);
+  return li;
+ }));
+ $('requirePick').hidden=!blocking.length;
+ $('requireClose').textContent=blocking.length?'ปิด':'ตกลง';
+ requireDialog.hidden=false;
+ $('requirePick').focus();
+ return true;
+}
+// After a layout file is opened: continue if its files are already open, otherwise ask for them.
+const loadLayoutFileBeforeRequire=loadLayoutFile;
+loadLayoutFile=async function(file){
+ const ok=await loadLayoutFileBeforeRequire(file);
+ renderLoadedFiles();
+ if(ok&&!showLayoutRequirements()){
+  status('โหลด Layout แล้ว • ไฟล์ที่ต้องใช้เปิดครบ พร้อมสร้าง PDF');
+ }else if(ok){
+  status('โหลด Layout แล้ว • กรุณาเปิดไฟล์ที่ยังขาด (ดูรายการในแท็บไฟล์)');
+  showSideTab('files');
+ }
+ return ok;
+};
+// Keep the list and the dialog current as files arrive.
+const setLoadedFileBeforeRequire=setLoadedFile;
+setLoadedFile=function(...args){
+ setLoadedFileBeforeRequire(...args);
+ if(!requireDialog.hidden)showLayoutRequirements({onlyIfMissing:false});
+};
+// Generating without the referenced files: say exactly what is missing.
+const generateBeforeRequire=generate;
+generate=async function(...args){
+ if(state.layoutSources&&(!state.pdfBytes||!state.rows.length||missingLayoutColumns().length)){
+  showLayoutRequirements();
+  status('ยังสร้าง PDF ไม่ได้ • เปิดไฟล์ที่ Layout ต้องใช้ให้ครบก่อน');
+  return;
+ }
+ return generateBeforeRequire(...args);
+};
+$('generate').onclick=()=>generate(false);
+const newLayoutClickBeforeRequire=newLayoutButton.onclick;
+newLayoutButton.onclick=()=>{
+ newLayoutClickBeforeRequire();
+ if(!state.fields.length&&!state.conditionRules.length){state.layoutSources=null;renderLoadedFiles()}
+};
+renderLoadedFiles();
+
+// ---- Rule overrides: edit a field's options for one condition using the normal property panel ----
+const OVERRIDE_LABELS={col:'คอลัมน์',static:'ข้อความคงที่',x:'X',y:'Y',w:'กว้าง',h:'สูง',fontSize:'ขนาดอักษร',tracking:'ระยะตัวอักษร',leading:'ระยะบรรทัด',color:'สีข้อความ',align:'จัดแนว',overflow:'ข้อความยาว',boxEnabled:'กรอบ',boxColor:'สีเส้นขอบ',boxFillColor:'สีพื้น',boxWidth:'ความหนาขอบ',boxPadding:'ระยะขอบใน',codeColor:'สีโค้ด',standard:'มาตรฐาน',showText:'แสดงรหัสใต้แท่ง',quiet:'ขอบซ้าย-ขวา'};
+const OVERRIDE_VALUE_TEXT={align:{left:'ซ้าย',center:'กลาง',right:'ขวา'},overflow:{shrink:'ย่อให้พอดี',wrap:'ตัดบรรทัด'}};
+function overrideChipText(key,value,field){
+ const label=OVERRIDE_LABELS[key]||key;
+ if(key==='boxEnabled')return value?'แสดงกรอบ':'ไม่แสดงกรอบ';
+ if(key==='showText')return value?'แสดงรหัสใต้แท่ง':'ไม่แสดงรหัสใต้แท่ง';
+ if(key==='codeColor')return field?.type==='qr'?'สี QR':'สีบาร์โค้ด';
+ if(typeof value==='string'&&/^#[\da-f]{6}$/i.test(value))return label;
+ if(key==='col')return value?`คอลัมน์ ${value}`:'ไม่ผูกคอลัมน์';
+ if(OVERRIDE_VALUE_TEXT[key]?.[value])return `${label} ${OVERRIDE_VALUE_TEXT[key][value]}`;
+ if(typeof value==='number')return `${label} ${Math.round(value*10)/10}`;
+ return `${label} ${value}`;
+}
+const normalizeForCompare=(key,value)=>{
+ if(key==='boxEnabled'||key==='showText')return !!value;
+ if(value===undefined||value===null||value==='')return null;
+ return value;
+};
+function sameOverrideValue(key,a,b){
+ const x=normalizeForCompare(key,a),y=normalizeForCompare(key,b);
+ if(typeof x==='number'||typeof y==='number')return Math.abs(Number(x)-Number(y))<1e-9;
+ return x===y;
+}
+state.ruleEdit=null;
+function syncRuleEdit(){
+ const edit=state.ruleEdit;
+ if(!edit)return;
+ if(!state.fields.includes(edit.copy)){abandonRuleEdit();return}
+ const overrides={};
+ for(const key of OVERRIDE_KEYS)if(!sameOverrideValue(key,edit.copy[key],edit.base[key]))overrides[key]=edit.copy[key];
+ edit.entry.overrides=overrides;
+}
+const ruleEditBanner=document.createElement('div');
+ruleEditBanner.className='rule-edit-banner';
+ruleEditBanner.hidden=true;
+ruleEditBanner.innerHTML='<div><b id="ruleEditTitle"></b><span id="ruleEditText"></span></div><button type="button" id="ruleEditDone" class="primary">เสร็จ</button>';
+$('panel-fields').prepend(ruleEditBanner);
+$('ruleEditDone').onclick=()=>finishRuleOverrideEdit();
+const ruleEditLocked=['propName','propType','listFonts','fontFile','localFontSelect'];
+function setRuleEditLocks(on){
+ for(const id of ruleEditLocked)if($(id))$(id).disabled=on;
+ document.body.classList.toggle('rule-editing',on);
+}
+function describeRule(rule){
+ const operator=(pageRuleOperators.find(([value])=>value===(rule.operator||'startsWith'))||[])[1]||'';
+ return `${rule.column||'?'} ${operator} "${rule.value||''}"`;
+}
+function startRuleOverrideEdit(ruleIndex,entryIndex){
+ if(state.ruleEdit)finishRuleOverrideEdit({silent:true});
+ const rule=state.conditionRules[ruleIndex];
+ const entry=rule?.boxColors?.[entryIndex];
+ if(!entry)return;
+ const position=state.fields.findIndex(field=>String(field.id)===String(entry.fieldId));
+ if(position<0){status('เลือกช่องที่ต้องการเปลี่ยนก่อน');return}
+ const base=state.fields[position];
+ normalizeRuleEntry(entry,base);
+ const copy={...base,...entry.overrides};
+ state.fields[position]=copy;
+ state.ruleEdit={rule,entry,base,copy};
+ // Preview a row where this condition is the one that applies.
+ const rowIndex=state.rows.findIndex(row=>firstMatchingRule(row)===ruleIndex);
+ if(rowIndex>=0){
+  if(state.livePreview)goLivePage(rowIndex+1);
+  else{$('rowIndex').value=rowIndex+1;updateRowNav()}
+ }
+ $('ruleEditTitle').textContent=`กำลังแก้ไขค่าสำหรับเงื่อนไขข้อ ${ruleIndex+1}: ${base.name}`;
+ $('ruleEditText').textContent=`ใช้เฉพาะแถวที่ ${describeRule(rule)}`+(rowIndex>=0?` • ตัวอย่างแสดงแถว ${rowIndex+1}`:' • ยังไม่มีแถวที่ตรงเงื่อนไขนี้')+' • ชื่อ ประเภท และฟอนต์ ใช้ค่าปกติของช่อง';
+ ruleEditBanner.hidden=false;
+ setRuleEditLocks(true);
+ applySelection([copy.id],copy.id);
+ showSideTab('fields');
+ renderConditionRules();
+ drawPage();
+}
+function restoreRuleEditBase(edit){
+ const position=state.fields.indexOf(edit.copy);
+ if(position>=0)state.fields[position]=edit.base;
+}
+function finishRuleOverrideEdit({silent=false}={}){
+ const edit=state.ruleEdit;
+ if(!edit)return;
+ syncRuleEdit();
+ if(!state.ruleEdit)return;
+ restoreRuleEditBase(edit);
+ state.ruleEdit=null;
+ ruleEditBanner.hidden=true;
+ setRuleEditLocks(false);
+ updatePanel();
+ renderConditionRules();
+ drawPage();
+ if(!silent)showSideTab('rules');
+}
+function abandonRuleEdit(){
+ state.ruleEdit=null;
+ ruleEditBanner.hidden=true;
+ setRuleEditLocks(false);
+}
+// Every edit ends in drawFields(): store the differences as the rule's overrides.
+const drawFieldsBeforeOverrides=drawFields;
+drawFields=function(...args){
+ syncRuleEdit();
+ return drawFieldsBeforeOverrides.apply(this,args);
+};
+// Choosing another field ends override editing.
+const updatePanelBeforeOverrides=updatePanel;
+updatePanel=function(...args){
+ if(state.ruleEdit&&state.selected!==state.ruleEdit.copy.id){finishRuleOverrideEdit({silent:true});return}
+ const result=updatePanelBeforeOverrides.apply(this,args);
+ if(state.ruleEdit)setRuleEditLocks(true);
+ markOverriddenControls();
+ return result;
+};
+// Saved layouts, undo snapshots and exports always use the field's normal values.
+function withBaseFields(action){
+ const edit=state.ruleEdit;
+ if(!edit)return action();
+ syncRuleEdit();
+ const position=state.fields.indexOf(edit.copy);
+ if(position<0)return action();
+ state.fields[position]=edit.base;
+ try{return action()}finally{state.fields[position]=edit.copy}
+}
+const buildLayoutBeforeOverrides=buildLayout;
+buildLayout=function(...args){return withBaseFields(()=>buildLayoutBeforeOverrides.apply(this,args))};
+const captureUndoStateBeforeOverrides=captureUndoState;
+captureUndoState=function(...args){return withBaseFields(()=>captureUndoStateBeforeOverrides.apply(this,args))};
+const undoBeforeOverrides=undo;
+undo=function(...args){if(state.ruleEdit)finishRuleOverrideEdit({silent:true});return undoBeforeOverrides.apply(this,args)};
+$('undoButton').onclick=()=>undo();
+const generateBeforeOverrides=generate;
+generate=async function(...args){if(state.ruleEdit)finishRuleOverrideEdit({silent:true});return generateBeforeOverrides.apply(this,args)};
+// A field moved/resized by a condition in this row is adjusted through that condition.
+$('items').addEventListener('pointerdown',event=>{
+ const item=event.target.closest('.item');
+ if(!item||state.livePreview||event.button!==0)return;
+ const index=[...$('items').children].indexOf(item);
+ const field=state.fields[index];
+ if(!field||state.ruleEdit?.copy===field)return;
+ const view=ruleColored(field);
+ if(['x','y','w','h'].some(key=>!sameOverrideValue(key,view[key],field[key]))){
+  event.stopImmediatePropagation();
+  event.preventDefault();
+  applySelection([field.id],field.id);
+  const route=previewRoute();
+  status(`ตำแหน่ง/ขนาดของ "${field.name}" ในแถวนี้มาจากเงื่อนไขข้อ ${route.ruleIndex+1} • ปรับได้ที่แท็บเงื่อนไข กด "แก้ไขค่า"`);
+ }
+},true);
+// Mark property labels that the rule changes.
+const overrideControlIds={col:'propCol',static:'propStatic',x:'propX',y:'propY',w:'propW',h:'propH',fontSize:'propFontSize',tracking:'propTracking',leading:'propLeading',color:'propColor',align:'propAlign',overflow:'propOverflow',boxEnabled:'propBoxEnabled',boxColor:'propBoxColor',boxFillColor:'propBoxFill',boxWidth:'propBoxWidth',boxPadding:'propBoxPadding',codeColor:'propCodeColor',standard:'propStandard',showText:'propShowText',quiet:'propQuiet'};
+function markOverriddenControls(){
+ document.querySelectorAll('.overridden').forEach(element=>element.classList.remove('overridden'));
+ if(!state.ruleEdit)return;
+ for(const key of Object.keys(state.ruleEdit.entry.overrides||{})){
+  const control=$(overrideControlIds[key]);
+  if(!control)continue;
+  const wrapper=control.closest('.num-field')||control;
+  const label=wrapper.previousElementSibling?.tagName==='LABEL'?wrapper.previousElementSibling:control.closest('label')||control.parentElement?.querySelector('label');
+  (label||wrapper).classList.add('overridden');
+ }
+}
+const syncAndMark=()=>{if(state.ruleEdit){syncRuleEdit();markOverriddenControls()}};
+document.addEventListener('input',syncAndMark);
+document.addEventListener('change',syncAndMark);
+
+// ---- Fill color for the text box (also usable in condition overrides) ----
+const fillRow=document.createElement('div');
+fillRow.className='row box-fill-row';
+fillRow.innerHTML='<label class="inline-check"><input type="checkbox" id="propBoxFillOn"> สีพื้นในกรอบ</label><input type="color" id="propBoxFill" value="#ffffff" aria-label="สีพื้นในกรอบ">';
+const boxHint=$('propBoxPadding').closest('.num-field')?.nextElementSibling||$('propBoxPadding').nextElementSibling;
+if(boxHint?.classList.contains('hint'))boxHint.replaceWith(fillRow);else $('propBoxPadding').closest('.num-field')?.after(fillRow);
+const applyFill=()=>{
+ const field=selected();
+ if(!field)return;
+ field.boxFillColor=$('propBoxFillOn').checked?$('propBoxFill').value:null;
+ $('propBoxFill').disabled=!$('propBoxFillOn').checked;
+ drawFields();
+};
+$('propBoxFillOn').addEventListener('change',applyFill);
+$('propBoxFill').addEventListener('input',applyFill);
+const updatePanelBeforeFill=updatePanel;
+updatePanel=function(...args){
+ const result=updatePanelBeforeFill.apply(this,args);
+ const field=selected();
+ if(field&&field.type==='text'){
+  const fill=/^#[\da-f]{6}$/i.test(field.boxFillColor||'')?field.boxFillColor:null;
+  $('propBoxFillOn').checked=!!fill;
+  $('propBoxFill').value=fill||'#ffffff';
+  $('propBoxFill').disabled=!fill;
+ }
+ return result;
+};
+
+const overrideStyle=document.createElement('style');
+overrideStyle.textContent=`
+.rule-edit-banner{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;margin:-14px -15px 12px;padding:10px 15px;background:#1b2f24;border-bottom:1px solid #b8f36b80;font-size:12px;line-height:1.45}
+.rule-edit-banner[hidden]{display:none!important}
+.rule-edit-banner b{display:block;color:var(--accent,#b8f36b);font-size:13px}
+.rule-edit-banner span{color:#c4f1dc}
+.rule-edit-banner button{width:auto;flex:none;margin:0;padding:7px 14px}
+.rule-editing #editPanel{box-shadow:inset 3px 0 0 var(--accent,#b8f36b);padding-left:8px}
+.overridden{color:var(--accent,#b8f36b)!important;font-weight:650}
+.overridden::after{content:' • เงื่อนไข';font-size:10px;font-weight:600;opacity:.85}
+.rule-line.editing{background:#1b2f24;border-radius:8px;padding:4px}
+.rule-edit-button{width:auto;flex:none;margin:0;padding:6px 12px;font-size:12px}
+.rule-chips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.rule-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 4px 2px 8px;border-radius:20px;background:var(--field,#1c2d3d);border:1px solid var(--line-strong,#3a5266);font-size:11.5px;color:var(--text,#e8eef4)}
+.rule-chip i{width:12px;height:12px;border-radius:50%;border:1px solid #ffffff40;display:inline-block}
+.rule-chip button{width:18px;height:18px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted,#94a7b9);font-size:13px;line-height:1}
+.rule-chip button:hover{background:#ff6b6b33;color:#ffb3b3}
+.box-fill-row{align-items:center;margin-top:8px}
+.box-fill-row .inline-check{display:flex;align-items:center;gap:6px;margin:0}
+.box-fill-row input[type=color]{max-width:90px}
+`;
+document.head.append(overrideStyle);
 </script></body></html>
