@@ -9,7 +9,7 @@
 #inlinePreview{width:100%;text-align:center}#inlinePreview[hidden],#editWorkspace[hidden]{display:none!important}#previewCanvas{display:block;max-width:100%;margin:10px auto;box-shadow:0 8px 30px #0009;background:#fff}.navPreview{display:flex;align-items:center;justify-content:center;gap:8px;background:#203346;border-radius:8px;padding:9px;flex-wrap:wrap}.navPreview button{width:auto;min-width:46px}.navPreview label{margin:0;display:flex;align-items:center;gap:6px}.navPreview input{width:76px;text-align:center}#editWorkspace{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 </style></head><body>
 <header><div><h1>▦ PDF Bulk Studio <span class="pill">Client-side</span></h1><small>วางข้อมูลจาก Excel ลงบน PDF พร้อมบาร์โค้ดและ QR Code</small></div></header>
-<main><section><h2>① ไฟล์ต้นฉบับและข้อมูล</h2><div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="เลือกไฟล์ หรือลากไฟล์มาวาง"><strong>ลากไฟล์มาวางที่นี่</strong> หรือคลิกเพื่อเลือกไฟล์<span>PDF ต้นแบบ • Excel/CSV • Layout (.json) เลือกพร้อมกันได้</span></div><input id="anyFileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf" hidden><ul id="loadedFiles" class="loaded-files"></ul><input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden><input id="excelInput" type="file" accept=".xlsx,.xls,.csv" hidden><div id="pageNumRow" hidden><label>หน้าต้นแบบ (หน้าปกติ)</label><select id="pageNum"><option value="1">1</option></select></div><div id="sheetRow" hidden><label>แผ่นงาน</label><select id="sheetSelect"></select></div><input id="rowIndex" type="number" min="1" value="1" hidden><div id="dataDiagnostics" class="hint" role="status" aria-live="polite"></div><h3>เพิ่มช่องข้อมูล</h3><div class="row"><button id="addText">+ ข้อความ</button><button id="addBarcode">+ บาร์โค้ด</button><button id="addQr">+ QR</button></div><h3>รายการช่องที่วางบนหน้า</h3><div id="fieldList"></div><button id="remove" style="background:#62373e">ลบช่องที่เลือก</button><h3 id="layoutHeading">จัดการแบบฟอร์ม</h3><div class="row"><button id="saveLayout">บันทึก Layout</button><button id="loadLayout">เปิด Layout</button></div><input type="file" id="layoutInput" accept=".json" hidden><p class="hint">ไฟล์ Layout เก็บตำแหน่ง การผูกคอลัมน์ เงื่อนไข และไฟล์ฟอนต์ (ไม่รวมไฟล์ PDF/Excel) • ระบบจำ Layout ล่าสุดไว้ในเบราว์เซอร์ให้อัตโนมัติ</p><h3>ส่งออก</h3><div id="exportOptions"></div><label for="pageSize">ขนาดหน้าที่ส่งออก</label><select id="pageSize"><option value="original">ตาม PDF</option><option value="a4">A4 (210×297 mm)</option><option value="letter">Letter</option></select><button id="previewAll">👁 ดูตัวอย่างในหน้างาน</button><button class="primary" id="generate">สร้าง PDF จาก Excel</button><div id="status">เริ่มต้น: เลือก PDF และ Excel</div></section>
+<main><section><h2>① ไฟล์ต้นฉบับและข้อมูล</h2><div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="เลือกไฟล์ หรือลากไฟล์มาวาง"><strong>ลากไฟล์มาวางที่นี่</strong> หรือคลิกเพื่อเลือกไฟล์<span>PDF ต้นแบบ • Excel/CSV • Layout (.json) เลือกพร้อมกันได้</span></div><input id="anyFileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf" hidden><ul id="loadedFiles" class="loaded-files"></ul><input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden><input id="excelInput" type="file" accept=".xlsx,.xls,.csv" hidden><div id="pageNumRow" hidden><label>หน้าต้นแบบ (หน้าปกติ)</label><select id="pageNum"><option value="1">1</option></select></div><div id="sheetRow" hidden><label>แผ่นงาน</label><select id="sheetSelect"></select></div><input id="rowIndex" type="number" min="1" value="1" hidden><div id="dataDiagnostics" class="hint" role="status" aria-live="polite"></div><h3 id="fieldsHeading">เพิ่มช่องข้อมูล</h3><div class="row"><button id="addText">+ ข้อความ</button><button id="addBarcode">+ บาร์โค้ด</button><button id="addQr">+ QR</button></div><h3>รายการช่องที่วางบนหน้า</h3><div id="fieldList"></div><button id="remove" style="background:#62373e">ลบช่องที่เลือก</button><h3 id="layoutHeading">จัดการแบบฟอร์ม</h3><div class="row"><button id="saveLayout">บันทึก Layout</button><button id="loadLayout">เปิด Layout</button></div><input type="file" id="layoutInput" accept=".json" hidden><p class="hint">ไฟล์ Layout เก็บตำแหน่ง การผูกคอลัมน์ เงื่อนไข และไฟล์ฟอนต์ (ไม่รวมไฟล์ PDF/Excel) • ระบบจำ Layout ล่าสุดไว้ในเบราว์เซอร์ให้อัตโนมัติ</p><h3>ส่งออก</h3><div id="exportOptions"></div><label for="pageSize">ขนาดหน้าที่ส่งออก</label><select id="pageSize"><option value="original">ตาม PDF</option><option value="a4">A4 (210×297 mm)</option><option value="letter">Letter</option></select><button id="previewAll">👁 ดูตัวอย่างในหน้างาน</button><button class="primary" id="generate">สร้าง PDF จาก Excel</button><div id="status">เริ่มต้น: เลือก PDF และ Excel</div></section>
 <section class="workspace"><div id="inlinePreview" hidden><div class="navPreview"><button id="prevPreview" type="button" aria-label="หน้าก่อนหน้า">◀</button><label>หน้า <input id="previewPage" type="number" min="1" value="1" aria-label="เลขหน้า"></label><span id="previewTotal">/ 1</span><button id="nextPreview" type="button" aria-label="หน้าถัดไป">▶</button><button id="closeInlinePreview" type="button">ปิดตัวอย่าง</button></div><canvas id="previewCanvas"></canvas><div class="hint">ตัวอย่างจากไฟล์ PDF ที่สร้างจริง</div></div><div id="editWorkspace"><div class="navPreview" id="livePreviewNav" hidden><button id="prevLive" type="button" aria-label="หน้าก่อนหน้า">❮</button><label>หน้า <input id="livePage" type="number" min="1" value="1" aria-label="เลขหน้าตัวอย่าง"></label><span id="liveTotal">/ 1</span><button id="nextLive" type="button" aria-label="หน้าถัดไป">❯</button><button id="closeLive" type="button">ปิดตัวอย่าง</button></div><div class="hint" id="editorHint">ลากเพื่อย้ายตำแหน่ง • ลากมุมล่างขวาเพื่อปรับขนาด • เลือกแถวตัวอย่างเพื่อดูข้อมูลจริง</div><div id="sheetWrap"><canvas id="pdfCanvas"></canvas><div id="items"></div></div><div class="hint">ตำแหน่งและขนาดวัดจาก PDF จริง หน่วย pt (1 pt = 1/72 นิ้ว)</div></div></section>
 <section class="props"><h2>② คุณสมบัติช่องข้อมูล</h2><div id="noSelection" class="hint">เพิ่มช่องข้อความ/บาร์โค้ด แล้วคลิกเพื่อแก้ไขคุณสมบัติ</div><div id="editPanel" hidden><label>ชื่อช่อง</label><input id="propName"><label>ประเภท</label><select id="propType"><option value="text">ข้อความ</option><option value="barcode">บาร์โค้ด</option><option value="qr">QR Code</option></select><label>ข้อมูลจากคอลัมน์ Excel</label><select id="propCol"></select><label>หรือใช้ข้อความคงที่ (หากไม่เลือกคอลัมน์)</label><input id="propStatic" placeholder="ข้อความ"><div class="grid2"><div><label>X (pt)</label><input type="number" step="0.5" id="propX"></div><div><label>Y จากด้านบน (pt)</label><input type="number" step="0.5" id="propY"></div><div><label>กว้าง (pt)</label><input type="number" min="5" step="0.5" id="propW"></div><div><label>สูง (pt)</label><input type="number" min="5" step="0.5" id="propH"></div></div><div id="textOptions"><label>ฟอนต์ในเครื่อง</label><button id="listFonts" type="button">ค้นหาฟอนต์ที่ติดตั้งในเครื่อง</button><select id="localFontSelect"><option value="">เลือกฟอนต์ในเครื่อง</option></select><div class="hint" id="fontHelp">ต้องใช้ Chrome/Edge และอนุญาตเข้าถึง Local Fonts; หากเบราว์เซอร์ไม่รองรับ อัปโหลดไฟล์ฟอนต์แทน</div><label>ชื่อฟอนต์ที่ใช้งาน</label><input id="propFamily" value="Arial" readonly title="เลือกจากรายการฟอนต์ในเครื่องหรืออัปโหลดไฟล์ฟอนต์"><label>อัปโหลดไฟล์ฟอนต์ TTF/OTF สำหรับฝังลง PDF</label><input id="fontFile" type="file" accept=".ttf,.otf"><div id="fontName" class="hint">ภาษาไทยจำเป็นต้องอัปโหลดไฟล์ฟอนต์</div><div class="row"><div><label>ขนาดตัวอักษร (pt)</label><input type="number" id="propFontSize" min="4" value="16"></div><div><label>สี</label><input type="color" id="propColor" value="#121212"></div></div><div class="row"><div><label>ระยะห่างตัวอักษร (pt)</label><input type="number" id="propTracking" min="-3" max="30" step="0.1" value="0"></div><div><label>ระยะห่างบรรทัด (เท่า)</label><input type="number" id="propLeading" min="0.7" max="4" step="0.05" value="1.15"></div></div><label>การจัดแนวข้อความภายในกล่อง</label><select id="propAlign"><option value="left">ซ้าย</option><option value="center">กลาง</option><option value="right">ขวา</option></select><label>จัดตำแหน่งวัตถุบนหน้ากระดาษ</label><div class="row"><button type="button" class="objectAlign" data-position="left">ชิดซ้าย</button><button type="button" class="objectAlign" data-position="center">กึ่งกลาง</button><button type="button" class="objectAlign" data-position="right">ชิดขวา</button></div><label>ข้อความยาวเกินกรอบ</label><select id="propOverflow"><option value="shrink">ลดขนาดอักษรให้พอดีกรอบ</option><option value="wrap">ตัดบรรทัดเฉพาะช่องว่าง และย่อตัวอักษรถ้าจำเป็น</option></select><div class="hint">ขึ้นบรรทัดใหม่เฉพาะตรงเว้นวรรคเท่านั้น หากบรรทัดยาวหรือสูงเกินกรอบ จะลดขนาดอักษรอัตโนมัติ</div></div><div id="codeOptions"><label>จัดตำแหน่งวัตถุบนหน้ากระดาษ</label><div class="row"><button type="button" class="objectAlign" data-position="left">ชิดซ้าย</button><button type="button" class="objectAlign" data-position="center">กึ่งกลาง</button><button type="button" class="objectAlign" data-position="right">ชิดขวา</button></div><label>มาตรฐาน</label><select id="propStandard"><option value="code128">Code 128</option><option value="ean13">EAN-13 (12/13 หลัก)</option><option value="ean8">EAN-8 (7/8 หลัก)</option><option value="upca">UPC-A (11/12 หลัก)</option><option value="code39">Code 39</option><option value="qrcode">QR Code</option></select><label><input type="checkbox" id="propShowText"> แสดงรหัสใต้แท่งบาร์โค้ด</label><label>ความสูงแท่ง (%)</label><input id="propBarPct" type="range" min="30" max="100" value="100"><div class="hint">ปรับความสูงของแท่งโดยไม่ตัดทิ้งข้อมูลรหัสบาร์โค้ด</div><label>สีบาร์โค้ด / QR Code</label><input id="propCodeColor" type="color" value="#000000"><label>ช่องว่างขอบซ้าย-ขวา (pt)</label><input id="propQuiet" type="number" value="8" min="0" max="30"></div><p class="hint">แสดงตัวอย่างในเบราว์เซอร์อาจต่างจาก PDF เล็กน้อย การส่งออกจะฝังฟอนต์ที่เลือกและคงคุณภาพ PDF ต้นแบบ</p></div></section></main><div class="preview-modal" id="previewModal"><div class="preview-toolbar"><strong style="flex:1">ตัวอย่าง PDF ทุกหน้า</strong><span class="hint">ใช้ปุ่มเปลี่ยนหน้าในตัวอ่าน PDF เพื่อดูทุกหน้า</span><button id="closePreview">ปิด</button></div><iframe title="PDF preview" id="previewFrame"></iframe></div>
 <script src="./vendor/pdf.min.js"></script><script>if(window.pdfjsLib){window.pdfWorkerSrc='./vendor/pdf.worker.min.js'}else{window.pdfWorkerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>')}</script>
@@ -52,7 +52,8 @@ function refreshDataDiagnostics(){const notice=$('dataDiagnostics');if(!notice)r
 function selected(){return state.fields.find(f=>f.id===state.selected)}
 function checkLib(){let missing=[];for(const [id,key] of [['PDF.js','pdfjsLib'],['pdf-lib','PDFLib'],['fontkit','fontkit'],['SheetJS','XLSX'],['bwip-js','bwipjs']])if(!window[key])missing.push(id);if(missing.length)status('ไม่สามารถโหลดไลบรารี: '+missing.join(', ')+'\nหากออฟไลน์ ให้เชื่อมต่ออินเทอร์เน็ตแล้วเรียก vendor\\download-offline-assets.ps1 หนึ่งครั้ง');return !missing.length}
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=window.pdfWorkerSrc||'./vendor/pdf.worker.min.js';window.addEventListener('load',checkLib);
-function previewDims(){let available=Math.max(320,Math.min(730,document.querySelector('.workspace').clientWidth-42));state.scale=Math.min(1.55,available/state.pageW);$('sheetWrap').style.width=state.pageW*state.scale+'px';$('sheetWrap').style.height=state.pageH*state.scale+'px';$('pdfCanvas').width=Math.round(state.pageW*state.scale);$('pdfCanvas').height=Math.round(state.pageH*state.scale)}
+function fitHeight(){const pane=document.querySelector('.workspace'),editor=$('editWorkspace');const others=editor?[...editor.children].filter(el=>el.id!=='sheetWrap'&&el.offsetParent&&getComputedStyle(el).position!=='fixed').reduce((sum,el)=>sum+el.offsetHeight+12,0):0;return Math.max(360,pane.clientHeight-40-others)}
+function previewDims(){let available=Math.max(320,Math.min(1200,document.querySelector('.workspace').clientWidth-42));state.scale=Math.min(1.55,available/state.pageW,fitHeight()/state.pageH);$('sheetWrap').style.width=state.pageW*state.scale+'px';$('sheetWrap').style.height=state.pageH*state.scale+'px';$('pdfCanvas').width=Math.round(state.pageW*state.scale);$('pdfCanvas').height=Math.round(state.pageH*state.scale)}
 async function drawPage(){previewDims();let canvas=$('pdfCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);if(!state.pdfJs){drawFields();return}let page=await state.pdfJs.getPage(num($('pageNum').value,1));let native=page.getViewport({scale:1});state.pageW=native.width;state.pageH=native.height;previewDims();await page.render({canvasContext:ctx,viewport:page.getViewport({scale:state.scale})}).promise;drawFields()}
 async function loadPdfFile(file){if(!file)return false;try{if(!checkLib())return false;state.pdfBytes=new Uint8Array(await file.arrayBuffer());state.pdfJs=await pdfjsLib.getDocument({data:state.pdfBytes.slice()}).promise;let s=$('pageNum');s.innerHTML='';for(let i=1;i<=state.pdfJs.numPages;i++)s.add(new Option('หน้า '+i,i));if(state.layoutPage&&state.layoutPage<=state.pdfJs.numPages)s.value=String(state.layoutPage);$('pageNumRow').hidden=state.pdfJs.numPages<2;await drawPage();if(typeof setLoadedFile==='function')setLoadedFile('pdf',file.name,state.pdfJs.numPages+' หน้า');if(typeof renderConditionRules==='function')renderConditionRules();status('โหลด PDF: '+file.name+' ('+state.pdfJs.numPages+' หน้า)');return true}catch(err){status('เปิด PDF ไม่สำเร็จ: '+err.message);return false}}
 $('pdfInput').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';loadPdfFile(file)});
@@ -1451,6 +1452,7 @@ $('addPageRule').onclick=()=>{
  pageRulePanel.open=true;
  renderConditionRules();
  pageRuleList.lastElementChild?.querySelector('input[type="text"]')?.focus();
+ drawPage();
 };
 const drawPageWithoutRules=drawPage;
 let editorPageRenderToken=0;
@@ -1464,8 +1466,8 @@ drawPage=async function(){
   const page=await state.pdfJs.getPage(pageNumber);
   if(token!==editorPageRenderToken)return;
   const native=page.getViewport({scale:1});
-  const available=Math.max(320,Math.min(730,document.querySelector('.workspace').clientWidth-42));
-  const scale=Math.min(1.55,available/native.width);
+  const available=Math.max(320,Math.min(1200,document.querySelector('.workspace').clientWidth-42));
+  const scale=Math.min(1.55,available/native.width,fitHeight()/native.height);
   const viewport=page.getViewport({scale});
   const rendered=document.createElement('canvas');
   rendered.width=Math.round(viewport.width);
@@ -1776,27 +1778,205 @@ function scheduleAutosave(){
  if(!autosaveReady||!window.indexedDB)return;
  clearTimeout(autosaveTimer);
  autosaveTimer=setTimeout(()=>{
-  layoutMemory.set(buildLayout()).catch(error=>console.warn('Autosave failed',error));
+  layoutMemory.set({...buildLayout(),savedAt:Date.now()}).catch(error=>console.warn('Autosave failed',error));
  },800);
 }
 const drawFieldsBeforeAutosave=drawFields;
 drawFields=function(...args){
  const result=drawFieldsBeforeAutosave.apply(this,args);
+ // Starting new work while the "resume?" prompt is open means: don't resume.
+ if(restorePrompt.isConnected&&!restorePrompt.hidden&&state.fields.length)closeRestorePrompt();
  scheduleAutosave();
  return result;
 };
+// Ask before resuming the remembered layout instead of restoring it silently.
+const restorePrompt=document.createElement('div');
+restorePrompt.id='restorePrompt';
+restorePrompt.className='restore-prompt';
+restorePrompt.hidden=true;
+restorePrompt.innerHTML='<div id="restorePromptText"></div><div class="row"><button type="button" id="restoreResume" class="primary">ใช้ Layout เดิมต่อ</button><button type="button" id="restoreDiscard">เริ่มใหม่</button></div>';
+$('loadedFiles').after(restorePrompt);
+const restoreStyle=document.createElement('style');
+restoreStyle.textContent='.restore-prompt{border:1px solid #b8f36b;border-radius:8px;background:#233a35;padding:10px;margin:8px 0;font-size:13px;line-height:1.5}.restore-prompt[hidden]{display:none!important}.restore-prompt .row{margin-top:6px}.restore-prompt button{margin:0}';
+document.head.append(restoreStyle);
+let savedLayoutForRestore=null;
+function closeRestorePrompt(){
+ restorePrompt.hidden=true;
+ savedLayoutForRestore=null;
+ autosaveReady=true;
+}
+$('restoreResume').onclick=async()=>{
+ const saved=savedLayoutForRestore;
+ closeRestorePrompt();
+ if(!saved)return;
+ try{
+  checkpointUndo();
+  await applyLayoutData(saved,{restored:true});
+  setLoadedFile('layout','Layout ล่าสุด',`${state.fields.length} ช่อง`);
+ }catch(error){
+  status('กู้คืน Layout ไม่สำเร็จ: '+error.message);
+ }
+};
+$('restoreDiscard').onclick=()=>{
+ closeRestorePrompt();
+ layoutMemory.set(null).catch(()=>{});
+ status('เริ่มงานใหม่ • ลากไฟล์ PDF และ Excel มาวางเพื่อเริ่ม');
+};
 (async()=>{
  try{
-  if(!window.indexedDB)return;
+  if(!window.indexedDB){autosaveReady=true;return}
   const saved=await layoutMemory.get();
   if(saved&&Array.isArray(saved.fields)&&saved.fields.length&&!state.fields.length){
-   await applyLayoutData(saved,{restored:true});
-   setLoadedFile('layout','Layout ล่าสุด',`${state.fields.length} ช่อง • กู้คืนอัตโนมัติ`);
+   savedLayoutForRestore=saved;
+   const rules=Array.isArray(saved.pageRules)?saved.pageRules.length:0;
+   const when=saved.savedAt?new Date(saved.savedAt).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'';
+   $('restorePromptText').textContent=`พบ Layout ที่ทำค้างไว้ (${saved.fields.length} ช่อง${rules?`, ${rules} เงื่อนไข`:''}${when?` • ${when}`:''}) จะใช้ต่อหรือเริ่มใหม่?`;
+   restorePrompt.hidden=false;
+   return;
   }
+  autosaveReady=true;
  }catch(error){
   console.warn('Restore failed',error);
- }finally{
   autosaveReady=true;
  }
 })();
+// Loading a layout file also answers the prompt.
+const loadLayoutFileBase=loadLayoutFile;
+loadLayoutFile=async function(file){
+ if(!restorePrompt.hidden)closeRestorePrompt();
+ return loadLayoutFileBase(file);
+};
+
+// ---- Single left sidebar with tabs; the right side is the work area ----
+(()=>{
+ const main=document.querySelector('main');
+ const filesSection=main.querySelector('section:not(.workspace):not(.props)');
+ const propsSection=main.querySelector('section.props');
+ const workspace=main.querySelector('section.workspace');
+ const sidebar=document.createElement('aside');
+ sidebar.className='sidebar';
+ sidebar.innerHTML='<nav class="side-tabs" role="tablist" aria-label="เมนู"></nav><div class="side-panels"></div><div class="side-footer"></div>';
+ const tabBar=sidebar.querySelector('.side-tabs');
+ const panelHost=sidebar.querySelector('.side-panels');
+ const footer=sidebar.querySelector('.side-footer');
+ const tabs=[
+  ['files','ไฟล์'],
+  ['fields','ช่องข้อมูล'],
+  ['rules','เงื่อนไข'],
+  ['export','บันทึก / ส่งออก']
+ ];
+ const panels={};
+ tabs.forEach(([key,label],index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='side-tab';
+  button.id=`tab-${key}`;
+  button.setAttribute('role','tab');
+  button.setAttribute('aria-controls',`panel-${key}`);
+  button.innerHTML=`<span class="side-tab-num">${index+1}</span><span class="side-tab-label"></span><span class="side-tab-badge" id="badge-${key}"></span>`;
+  button.querySelector('.side-tab-label').textContent=label;
+  button.onclick=()=>showSideTab(key);
+  tabBar.append(button);
+  const panel=document.createElement('section');
+  panel.className='side-panel';
+  panel.id=`panel-${key}`;
+  panel.setAttribute('role','tabpanel');
+  panel.setAttribute('aria-labelledby',`tab-${key}`);
+  panelHost.append(panel);
+  panels[key]=panel;
+ });
+ // Distribute the existing controls (keeps every element and its handlers).
+ const children=[...filesSection.children];
+ const fieldsStart=$('fieldsHeading'),rulesPanel=$('pageRulePanel'),exportStart=$('layoutHeading');
+ let current='files';
+ for(const node of children){
+  if(node===fieldsStart)current='fields';
+  if(node===rulesPanel)current='rules';
+  if(node===exportStart)current='export';
+  if(node===$('status')||node===offlineNote){footer.append(node);continue}
+  if(node.tagName==='H2')continue;
+  panels[current].append(node);
+ }
+ for(const node of [...propsSection.children]){
+  if(node.tagName==='H2'){
+   const heading=document.createElement('h3');
+   heading.textContent='คุณสมบัติช่องที่เลือก';
+   heading.className='props-heading';
+   panels.fields.append(heading);
+   continue;
+  }
+  panels.fields.append(node);
+ }
+ rulesPanel.open=true;
+ rulesPanel.querySelector('summary').hidden=true;
+ filesSection.remove();
+ propsSection.remove();
+ main.prepend(sidebar);
+ main.classList.add('two-pane');
+ workspace.classList.add('work-pane');
+
+ const style=document.createElement('style');
+ style.textContent=`
+body{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+main.two-pane{flex:1;min-height:0;height:auto;grid-template-columns:minmax(320px,380px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.sidebar{display:flex;flex-direction:column;min-height:0;background:#172533;border:1px solid #304355;border-radius:12px;overflow:hidden}
+.side-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #304355;background:#142231}
+.side-tab{margin:0;border:0;border-radius:0;background:transparent;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#a5b5c5;font-size:12px;border-bottom:3px solid transparent;position:relative}
+.side-tab:hover{background:#1d3042;color:#fff}
+.side-tab.active{color:#fff;border-bottom-color:#b8f36b;background:#1d3042}
+.side-tab-num{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#23394b;font-weight:700;font-size:11px}
+.side-tab.active .side-tab-num{background:#b8f36b;color:#14231a}
+.side-tab-label{line-height:1.25;text-align:center}
+.side-tab-badge{position:absolute;top:4px;right:6px;font-size:10px;font-weight:700;color:#14231a;background:#b8f36b;border-radius:9px;padding:0 5px;line-height:15px}
+.side-tab-badge:empty{display:none}
+.side-panels{flex:1;min-height:0;overflow:auto}
+.side-panel{background:none;border:0;border-radius:0;padding:14px 15px;overflow:visible}
+.side-panel[hidden]{display:none!important}
+.side-panel>h3:first-child{margin-top:4px}
+.side-footer{border-top:1px solid #304355;background:#142231;padding:8px 15px;max-height:30%;overflow:auto}
+.side-footer #status{margin-top:0}
+.side-footer .hint{margin:0 0 6px}
+.props-heading{border-top:1px solid #304355;padding-top:14px;margin-top:18px}
+#pageRulePanel{border:0;padding:0;margin:0}
+.work-pane{min-width:0}
+@media(max-width:800px){body{height:auto;overflow:auto}main.two-pane{display:block;height:auto}.sidebar{margin-bottom:12px;max-height:none}.side-panels{overflow:visible}.work-pane{min-height:500px;max-height:80vh}}
+`;
+ document.head.append(style);
+ window.showSideTab=key=>{
+  if(!panels[key])return;
+  for(const [name,panel] of Object.entries(panels)){
+   panel.hidden=name!==key;
+   const tab=$(`tab-${name}`);
+   tab.classList.toggle('active',name===key);
+   tab.setAttribute('aria-selected',String(name===key));
+  }
+ };
+ showSideTab('files');
+ window.refreshSideBadges=()=>{
+  const filesReady=!!state.pdfBytes&&state.rows.length>0;
+  $('badge-files').textContent=filesReady?'✓':'';
+  $('badge-fields').textContent=state.fields.length?String(state.fields.length):'';
+  $('badge-rules').textContent=state.conditionRules?.length?String(state.conditionRules.length):'';
+  $('badge-export').textContent=state.exported?'✓':'';
+ };
+ refreshSideBadges();
+ new MutationObserver(refreshSideBadges).observe($('status'),{childList:true,subtree:true,characterData:true});
+ // Picking a field on the page or in the list opens the field tab.
+ $('items').addEventListener('pointerdown',event=>{if(!state.livePreview&&event.target.closest('.item'))showSideTab('fields')},true);
+ $('fieldList').addEventListener('click',()=>showSideTab('fields'));
+ for(const id of ['addText','addBarcode','addQr'])$(id).addEventListener('click',()=>showSideTab('fields'));
+ $('fontDialogPick').addEventListener('click',()=>showSideTab('fields'),true);
+})();
+const drawFieldsBeforeBadges=drawFields;
+drawFields=function(...args){const result=drawFieldsBeforeBadges.apply(this,args);if(typeof refreshSideBadges==='function')refreshSideBadges();return result};
+const renderConditionRulesBeforeBadges=renderConditionRules;
+renderConditionRules=function(...args){const result=renderConditionRulesBeforeBadges.apply(this,args);$('pageRulePanel').hidden=false;if(typeof refreshSideBadges==='function')refreshSideBadges();return result};
+// After both PDF and data are loaded, move on to placing fields.
+const loadFilesBeforeTabs=loadFiles;
+loadFiles=async function(files){
+ const hadBoth=!!state.pdfBytes&&state.rows.length>0;
+ await loadFilesBeforeTabs(files);
+ if(!hadBoth&&state.pdfBytes&&state.rows.length)showSideTab('fields');
+};
+drawPage();
 </script></body></html>
