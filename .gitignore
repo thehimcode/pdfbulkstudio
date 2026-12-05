@@ -1,0 +1,10 @@
+# Offline libraries downloaded by vendor/download-offline-assets.ps1
+vendor/*.js
+vendor/licenses/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.claude/
