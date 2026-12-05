@@ -8,8 +8,8 @@
 
 #inlinePreview{width:100%;text-align:center}#inlinePreview[hidden],#editWorkspace[hidden]{display:none!important}#previewCanvas{display:block;max-width:100%;margin:10px auto;box-shadow:0 8px 30px #0009;background:#fff}.navPreview{display:flex;align-items:center;justify-content:center;gap:8px;background:#203346;border-radius:8px;padding:9px;flex-wrap:wrap}.navPreview button{width:auto;min-width:46px}.navPreview label{margin:0;display:flex;align-items:center;gap:6px}.navPreview input{width:76px;text-align:center}#editWorkspace{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 </style></head><body>
-<header><div><h1>▦ PDF Bulk Studio <span class="pill">Client-side</span></h1><small>วางข้อมูลจาก Excel ลงบน PDF พร้อมบาร์โค้ดและ QR Code</small></div><small>v1.5</small></header>
-<main><section><h2>① ไฟล์ต้นฉบับและข้อมูล</h2><label>PDF ต้นแบบ (รองรับ PDF หลายหน้า เลือกหน้าที่นำมาเป็นแม่แบบ)</label><input id="pdfInput" type="file" accept="application/pdf,.pdf"><div class="row"><div><label>หน้าต้นแบบ</label><select id="pageNum"><option value="1">1</option></select></div><div><label>ขนาดหน้าที่ส่งออก</label><select id="pageSize"><option value="original">ตาม PDF</option><option value="a4">A4 (210×297 mm)</option><option value="letter">Letter</option></select></div></div><label>Excel (.xlsx, .xls) หรือ CSV</label><input id="excelInput" type="file" accept=".xlsx,.xls,.csv"><div class="row"><div><label>แผ่นงาน</label><select id="sheetSelect"></select></div><div><label>แถวตัวอย่าง</label><input id="rowIndex" type="number" min="1" value="1"></div></div><div id="mapping">ยังไม่โหลดข้อมูล</div><div id="dataDiagnostics" class="hint" role="status" aria-live="polite"></div><h3>เพิ่มช่องข้อมูล</h3><div class="row"><button id="addText">+ ข้อความ</button><button id="addBarcode">+ บาร์โค้ด</button><button id="addQr">+ QR</button></div><h3>รายการช่องที่วางบนหน้า</h3><div id="fieldList"></div><button id="remove" style="background:#62373e">ลบช่องที่เลือก</button><h3>จัดการแบบฟอร์ม</h3><div class="row"><button id="saveLayout">บันทึก Layout</button><button id="loadLayout">เปิด Layout</button></div><input type="file" id="layoutInput" accept=".json" hidden><p class="hint">ไฟล์ Layout เก็บตำแหน่งและการผูกคอลัมน์ ไม่รวมไฟล์ PDF/Excel และฟอนต์</p><h3>ส่งออก</h3><label><input id="includeAll" type="checkbox" checked> สร้างจากทุกแถวที่มีข้อมูล</label><button id="previewAll">👁 ดูตัวอย่างในหน้างาน</button><button class="primary" id="generate">สร้าง PDF จาก Excel</button><div id="status">เริ่มต้น: เลือก PDF และ Excel</div></section>
+<header><div><h1>▦ PDF Bulk Studio <span class="pill">Client-side</span></h1><small>วางข้อมูลจาก Excel ลงบน PDF พร้อมบาร์โค้ดและ QR Code</small></div></header>
+<main><section><h2>① ไฟล์ต้นฉบับและข้อมูล</h2><div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="เลือกไฟล์ หรือลากไฟล์มาวาง"><strong>ลากไฟล์มาวางที่นี่</strong> หรือคลิกเพื่อเลือกไฟล์<span>PDF ต้นแบบ • Excel/CSV • Layout (.json) เลือกพร้อมกันได้</span></div><input id="anyFileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.json,application/pdf" hidden><ul id="loadedFiles" class="loaded-files"></ul><input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden><input id="excelInput" type="file" accept=".xlsx,.xls,.csv" hidden><div id="pageNumRow" hidden><label>หน้าต้นแบบ (หน้าปกติ)</label><select id="pageNum"><option value="1">1</option></select></div><div id="sheetRow" hidden><label>แผ่นงาน</label><select id="sheetSelect"></select></div><input id="rowIndex" type="number" min="1" value="1" hidden><div id="dataDiagnostics" class="hint" role="status" aria-live="polite"></div><h3>เพิ่มช่องข้อมูล</h3><div class="row"><button id="addText">+ ข้อความ</button><button id="addBarcode">+ บาร์โค้ด</button><button id="addQr">+ QR</button></div><h3>รายการช่องที่วางบนหน้า</h3><div id="fieldList"></div><button id="remove" style="background:#62373e">ลบช่องที่เลือก</button><h3 id="layoutHeading">จัดการแบบฟอร์ม</h3><div class="row"><button id="saveLayout">บันทึก Layout</button><button id="loadLayout">เปิด Layout</button></div><input type="file" id="layoutInput" accept=".json" hidden><p class="hint">ไฟล์ Layout เก็บตำแหน่ง การผูกคอลัมน์ เงื่อนไข และไฟล์ฟอนต์ (ไม่รวมไฟล์ PDF/Excel) • ระบบจำ Layout ล่าสุดไว้ในเบราว์เซอร์ให้อัตโนมัติ</p><h3>ส่งออก</h3><div id="exportOptions"></div><label for="pageSize">ขนาดหน้าที่ส่งออก</label><select id="pageSize"><option value="original">ตาม PDF</option><option value="a4">A4 (210×297 mm)</option><option value="letter">Letter</option></select><button id="previewAll">👁 ดูตัวอย่างในหน้างาน</button><button class="primary" id="generate">สร้าง PDF จาก Excel</button><div id="status">เริ่มต้น: เลือก PDF และ Excel</div></section>
 <section class="workspace"><div id="inlinePreview" hidden><div class="navPreview"><button id="prevPreview" type="button" aria-label="หน้าก่อนหน้า">◀</button><label>หน้า <input id="previewPage" type="number" min="1" value="1" aria-label="เลขหน้า"></label><span id="previewTotal">/ 1</span><button id="nextPreview" type="button" aria-label="หน้าถัดไป">▶</button><button id="closeInlinePreview" type="button">ปิดตัวอย่าง</button></div><canvas id="previewCanvas"></canvas><div class="hint">ตัวอย่างจากไฟล์ PDF ที่สร้างจริง</div></div><div id="editWorkspace"><div class="navPreview" id="livePreviewNav" hidden><button id="prevLive" type="button" aria-label="หน้าก่อนหน้า">❮</button><label>หน้า <input id="livePage" type="number" min="1" value="1" aria-label="เลขหน้าตัวอย่าง"></label><span id="liveTotal">/ 1</span><button id="nextLive" type="button" aria-label="หน้าถัดไป">❯</button><button id="closeLive" type="button">ปิดตัวอย่าง</button></div><div class="hint" id="editorHint">ลากเพื่อย้ายตำแหน่ง • ลากมุมล่างขวาเพื่อปรับขนาด • เลือกแถวตัวอย่างเพื่อดูข้อมูลจริง</div><div id="sheetWrap"><canvas id="pdfCanvas"></canvas><div id="items"></div></div><div class="hint">ตำแหน่งและขนาดวัดจาก PDF จริง หน่วย pt (1 pt = 1/72 นิ้ว)</div></div></section>
 <section class="props"><h2>② คุณสมบัติช่องข้อมูล</h2><div id="noSelection" class="hint">เพิ่มช่องข้อความ/บาร์โค้ด แล้วคลิกเพื่อแก้ไขคุณสมบัติ</div><div id="editPanel" hidden><label>ชื่อช่อง</label><input id="propName"><label>ประเภท</label><select id="propType"><option value="text">ข้อความ</option><option value="barcode">บาร์โค้ด</option><option value="qr">QR Code</option></select><label>ข้อมูลจากคอลัมน์ Excel</label><select id="propCol"></select><label>หรือใช้ข้อความคงที่ (หากไม่เลือกคอลัมน์)</label><input id="propStatic" placeholder="ข้อความ"><div class="grid2"><div><label>X (pt)</label><input type="number" step="0.5" id="propX"></div><div><label>Y จากด้านบน (pt)</label><input type="number" step="0.5" id="propY"></div><div><label>กว้าง (pt)</label><input type="number" min="5" step="0.5" id="propW"></div><div><label>สูง (pt)</label><input type="number" min="5" step="0.5" id="propH"></div></div><div id="textOptions"><label>ฟอนต์ในเครื่อง</label><button id="listFonts" type="button">ค้นหาฟอนต์ที่ติดตั้งในเครื่อง</button><select id="localFontSelect"><option value="">เลือกฟอนต์ในเครื่อง</option></select><div class="hint" id="fontHelp">ต้องใช้ Chrome/Edge และอนุญาตเข้าถึง Local Fonts; หากเบราว์เซอร์ไม่รองรับ อัปโหลดไฟล์ฟอนต์แทน</div><label>ชื่อฟอนต์ที่ใช้งาน</label><input id="propFamily" value="Arial" readonly title="เลือกจากรายการฟอนต์ในเครื่องหรืออัปโหลดไฟล์ฟอนต์"><label>อัปโหลดไฟล์ฟอนต์ TTF/OTF สำหรับฝังลง PDF</label><input id="fontFile" type="file" accept=".ttf,.otf"><div id="fontName" class="hint">ภาษาไทยจำเป็นต้องอัปโหลดไฟล์ฟอนต์</div><div class="row"><div><label>ขนาดตัวอักษร (pt)</label><input type="number" id="propFontSize" min="4" value="16"></div><div><label>สี</label><input type="color" id="propColor" value="#121212"></div></div><div class="row"><div><label>ระยะห่างตัวอักษร (pt)</label><input type="number" id="propTracking" min="-3" max="30" step="0.1" value="0"></div><div><label>ระยะห่างบรรทัด (เท่า)</label><input type="number" id="propLeading" min="0.7" max="4" step="0.05" value="1.15"></div></div><label>การจัดแนวข้อความภายในกล่อง</label><select id="propAlign"><option value="left">ซ้าย</option><option value="center">กลาง</option><option value="right">ขวา</option></select><label>จัดตำแหน่งวัตถุบนหน้ากระดาษ</label><div class="row"><button type="button" class="objectAlign" data-position="left">ชิดซ้าย</button><button type="button" class="objectAlign" data-position="center">กึ่งกลาง</button><button type="button" class="objectAlign" data-position="right">ชิดขวา</button></div><label>ข้อความยาวเกินกรอบ</label><select id="propOverflow"><option value="shrink">ลดขนาดอักษรให้พอดีกรอบ</option><option value="wrap">ตัดบรรทัดเฉพาะช่องว่าง และย่อตัวอักษรถ้าจำเป็น</option></select><div class="hint">ขึ้นบรรทัดใหม่เฉพาะตรงเว้นวรรคเท่านั้น หากบรรทัดยาวหรือสูงเกินกรอบ จะลดขนาดอักษรอัตโนมัติ</div></div><div id="codeOptions"><label>จัดตำแหน่งวัตถุบนหน้ากระดาษ</label><div class="row"><button type="button" class="objectAlign" data-position="left">ชิดซ้าย</button><button type="button" class="objectAlign" data-position="center">กึ่งกลาง</button><button type="button" class="objectAlign" data-position="right">ชิดขวา</button></div><label>มาตรฐาน</label><select id="propStandard"><option value="code128">Code 128</option><option value="ean13">EAN-13 (12/13 หลัก)</option><option value="ean8">EAN-8 (7/8 หลัก)</option><option value="upca">UPC-A (11/12 หลัก)</option><option value="code39">Code 39</option><option value="qrcode">QR Code</option></select><label><input type="checkbox" id="propShowText"> แสดงรหัสใต้แท่งบาร์โค้ด</label><label>ความสูงแท่ง (%)</label><input id="propBarPct" type="range" min="30" max="100" value="100"><div class="hint">ปรับความสูงของแท่งโดยไม่ตัดทิ้งข้อมูลรหัสบาร์โค้ด</div><label>สีบาร์โค้ด / QR Code</label><input id="propCodeColor" type="color" value="#000000"><label>ช่องว่างขอบซ้าย-ขวา (pt)</label><input id="propQuiet" type="number" value="8" min="0" max="30"></div><p class="hint">แสดงตัวอย่างในเบราว์เซอร์อาจต่างจาก PDF เล็กน้อย การส่งออกจะฝังฟอนต์ที่เลือกและคงคุณภาพ PDF ต้นแบบ</p></div></section></main><div class="preview-modal" id="previewModal"><div class="preview-toolbar"><strong style="flex:1">ตัวอย่าง PDF ทุกหน้า</strong><span class="hint">ใช้ปุ่มเปลี่ยนหน้าในตัวอ่าน PDF เพื่อดูทุกหน้า</span><button id="closePreview">ปิด</button></div><iframe title="PDF preview" id="previewFrame"></iframe></div>
 <script src="./vendor/pdf.min.js"></script><script>if(window.pdfjsLib){window.pdfWorkerSrc='./vendor/pdf.worker.min.js'}else{window.pdfWorkerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>')}</script>
@@ -22,11 +22,8 @@
 const $=id=>document.getElementById(id);const state={pdfBytes:null,pdfJs:null,book:null,rows:[],cols:[],fields:[],selected:null,pageW:595.28,pageH:841.89,scale:1,fontBytes:null,fontLabel:'',fontFamily:'',previewToken:0,previewDoc:null,previewPageNum:1,previewRender:null,livePreview:false,livePageNum:1};
 const status=t=>{$('status').textContent=t};const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const safe=(s)=>String(s??'');const num=(v,def)=>Number.isFinite(+v)?+v:def;const firstRow=()=>state.rows[clamp((state.livePreview?state.livePageNum:num($('rowIndex').value,1))-1,0,Math.max(0,state.rows.length-1))]||{};
 const exportSelection=document.createElement('div');
-exportSelection.innerHTML='<label for="exportMode">หน้าที่ส่งออก</label><select id="exportMode"><option value="all">ทุกหน้า</option><option value="current">หน้าตัวอย่างปัจจุบัน</option><option value="range">ระบุหน้า</option></select><div id="exportRangeControls" hidden><label for="exportRange">ระบุเลขหน้า</label><input id="exportRange" type="text" placeholder="เช่น 1, 3-5, 8" autocomplete="off"><div class="hint">เลขหน้าตรงกับลำดับแถวข้อมูล (ไม่รวมแถวหัวตาราง) ใส่เลขหน้าหรือช่วง คั่นด้วยจุลภาค ระบบเรียงจากน้อยไปมากและไม่ซ้ำ</div></div>';
-const oldExportControl=$('includeAll').parentElement;
-oldExportControl.hidden=true;
-oldExportControl.style.display='none';
-oldExportControl.after(exportSelection);
+exportSelection.innerHTML='<label for="exportMode">แถวข้อมูลที่ส่งออก</label><select id="exportMode"><option value="all">ทุกแถว</option><option value="current">เฉพาะแถวตัวอย่างปัจจุบัน</option><option value="range">ระบุลำดับแถว</option></select><div id="exportRangeControls" hidden><label for="exportRange">ระบุลำดับแถว</label><input id="exportRange" type="text" placeholder="เช่น 1, 3-5, 8" autocomplete="off"><div class="hint">นับแถวข้อมูลแถวแรกเป็น 1 (ไม่รวมแถวหัวตาราง) ใส่ลำดับเดี่ยวหรือช่วง คั่นด้วยจุลภาค</div></div>';
+$('exportOptions').append(exportSelection);
 $('exportMode').onchange=()=>{
  $('exportRangeControls').hidden=$('exportMode').value!=='range';
  state.exported=false;
@@ -38,13 +35,13 @@ function exportRows(asPreview=false){
   return [{row:state.rows[index],rowNumber:index+1}];
  }
  const input=$('exportRange').value.trim();
- if(!input)throw Error('กรุณาระบุหน้าที่ต้องการส่งออก เช่น 1, 3-5');
+ if(!input)throw Error('กรุณาระบุลำดับแถวที่ต้องการส่งออก เช่น 1, 3-5');
  const pages=new Set();
  for(const part of input.split(',')){
   const match=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-  if(!match)throw Error('รูปแบบเลขหน้าไม่ถูกต้อง ใช้เลขหน้าหรือช่วง เช่น 1, 3-5');
+  if(!match)throw Error('รูปแบบลำดับแถวไม่ถูกต้อง ใช้ลำดับเดี่ยวหรือช่วง เช่น 1, 3-5');
   const start=Number(match[1]),end=match[2]===undefined?start:Number(match[2]);
-  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<1||end<start||end>state.rows.length)throw Error(`เลขหน้าต้องอยู่ระหว่าง 1 ถึง ${state.rows.length} และช่วงต้องเรียงจากน้อยไปมาก`);
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<1||end<start||end>state.rows.length)throw Error(`ลำดับแถวต้องอยู่ระหว่าง 1 ถึง ${state.rows.length} และช่วงต้องเรียงจากน้อยไปมาก`);
   for(let page=start;page<=end;page++)pages.add(page);
  }
  return [...pages].sort((a,b)=>a-b).map(page=>({row:state.rows[page-1],rowNumber:page}));
@@ -57,11 +54,13 @@ function checkLib(){let missing=[];for(const [id,key] of [['PDF.js','pdfjsLib'],
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=window.pdfWorkerSrc||'./vendor/pdf.worker.min.js';window.addEventListener('load',checkLib);
 function previewDims(){let available=Math.max(320,Math.min(730,document.querySelector('.workspace').clientWidth-42));state.scale=Math.min(1.55,available/state.pageW);$('sheetWrap').style.width=state.pageW*state.scale+'px';$('sheetWrap').style.height=state.pageH*state.scale+'px';$('pdfCanvas').width=Math.round(state.pageW*state.scale);$('pdfCanvas').height=Math.round(state.pageH*state.scale)}
 async function drawPage(){previewDims();let canvas=$('pdfCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);if(!state.pdfJs){drawFields();return}let page=await state.pdfJs.getPage(num($('pageNum').value,1));let native=page.getViewport({scale:1});state.pageW=native.width;state.pageH=native.height;previewDims();await page.render({canvasContext:ctx,viewport:page.getViewport({scale:state.scale})}).promise;drawFields()}
-$('pdfInput').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{if(!checkLib())return;state.pdfBytes=new Uint8Array(await file.arrayBuffer());state.pdfJs=await pdfjsLib.getDocument({data:state.pdfBytes.slice()}).promise;let s=$('pageNum');s.innerHTML='';for(let i=1;i<=state.pdfJs.numPages;i++)s.add(new Option('หน้า '+i,i));await drawPage();status('โหลด PDF: '+file.name+' ('+state.pdfJs.numPages+' หน้า)')}catch(err){status('เปิด PDF ไม่สำเร็จ: '+err.message)}});
+async function loadPdfFile(file){if(!file)return false;try{if(!checkLib())return false;state.pdfBytes=new Uint8Array(await file.arrayBuffer());state.pdfJs=await pdfjsLib.getDocument({data:state.pdfBytes.slice()}).promise;let s=$('pageNum');s.innerHTML='';for(let i=1;i<=state.pdfJs.numPages;i++)s.add(new Option('หน้า '+i,i));if(state.layoutPage&&state.layoutPage<=state.pdfJs.numPages)s.value=String(state.layoutPage);$('pageNumRow').hidden=state.pdfJs.numPages<2;await drawPage();if(typeof setLoadedFile==='function')setLoadedFile('pdf',file.name,state.pdfJs.numPages+' หน้า');if(typeof renderConditionRules==='function')renderConditionRules();status('โหลด PDF: '+file.name+' ('+state.pdfJs.numPages+' หน้า)');return true}catch(err){status('เปิด PDF ไม่สำเร็จ: '+err.message);return false}}
+$('pdfInput').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';loadPdfFile(file)});
 $('pageNum').onchange=drawPage;
-$('excelInput').onchange=async e=>{try{if(!checkLib())return;let f=e.target.files[0];if(!f)return;let b=await f.arrayBuffer();state.book=XLSX.read(b,{type:'array',cellDates:false});$('sheetSelect').innerHTML='';state.book.SheetNames.forEach(n=>$('sheetSelect').add(new Option(n,n)));readSheet();status('โหลดข้อมูล: '+f.name+' ('+state.rows.length+' รายการ)')}catch(err){status('อ่านไฟล์ข้อมูลไม่สำเร็จ: '+err.message)}};
+async function loadDataFile(f){if(!f)return false;try{if(!checkLib())return false;let b=await f.arrayBuffer();state.book=XLSX.read(b,{type:'array',cellDates:false});$('sheetSelect').innerHTML='';state.book.SheetNames.forEach(n=>$('sheetSelect').add(new Option(n,n)));const firstWithData=state.book.SheetNames.find(n=>XLSX.utils.sheet_to_json(state.book.Sheets[n],{header:1,defval:'',raw:false}).slice(1).some(r=>r.some(v=>safe(v).trim())));if(firstWithData)$('sheetSelect').value=firstWithData;$('sheetRow').hidden=state.book.SheetNames.length<2;readSheet();state.dataFileName=f.name;if(typeof setLoadedFile==='function')setLoadedFile('data',f.name,state.rows.length+' แถว');status('โหลดข้อมูล: '+f.name+' ('+state.rows.length+' รายการ)');return true}catch(err){status('อ่านไฟล์ข้อมูลไม่สำเร็จ: '+err.message);return false}}
+$('excelInput').onchange=e=>{const file=e.target.files[0];e.target.value='';loadDataFile(file)};
 $('sheetSelect').onchange=readSheet;$('rowIndex').oninput=()=>drawFields();
-function readSheet(){let s=state.book.Sheets[$('sheetSelect').value];let matrix=XLSX.utils.sheet_to_json(s,{header:1,defval:'',raw:false});let heads=(matrix[0]||[]).map((h,i)=>safe(h).trim()||'column_'+(i+1));let used=new Set();state.cols=heads.map((h,i)=>{let name=h;while(used.has(name))name=h+'_'+(i+1);used.add(name);return name});state.rows=matrix.slice(1).filter(r=>r.some(v=>safe(v).trim())).map(r=>Object.fromEntries(state.cols.map((c,i)=>[c,safe(r[i])])));$('rowIndex').max=Math.max(1,state.rows.length);$('rowIndex').value=1;if(state.livePreview)goLivePage(1);$('mapping').textContent=state.rows.length+' รายการ | '+state.cols.join(' • ');fillCols();drawFields()}
+function readSheet(){let s=state.book.Sheets[$('sheetSelect').value];let matrix=XLSX.utils.sheet_to_json(s,{header:1,defval:'',raw:false});let heads=(matrix[0]||[]).map((h,i)=>safe(h).trim()||'column_'+(i+1));let used=new Set();state.cols=heads.map((h,i)=>{let name=h;while(used.has(name))name=h+'_'+(i+1);used.add(name);return name});state.rows=matrix.slice(1).filter(r=>r.some(v=>safe(v).trim())).map(r=>Object.fromEntries(state.cols.map((c,i)=>[c,safe(r[i])])));$('rowIndex').max=Math.max(1,state.rows.length);$('rowIndex').value=1;if(state.livePreview)goLivePage(1);fillCols();drawFields()}
 function fillCols(){let sel=$('propCol'),value=selected()?.col||'';sel.innerHTML='';sel.add(new Option('ไม่ผูกคอลัมน์ (ข้อความคงที่)',''));state.cols.forEach(c=>sel.add(new Option(c,c)));sel.value=value}
 let counter=0;function addField(type){let f={id:++counter,name:type==='text'?'ข้อความ '+counter:type==='qr'?'QR Code '+counter:'บาร์โค้ด '+counter,type,col:state.cols[0]||'',static:type==='text'?'ข้อความตัวอย่าง':'123456789012',x:75,y:95+state.fields.length*75,w:type==='text'?240:190,h:type==='qr'?110:type==='text'?34:65,fontSize:16,color:'#101010',align:'left',family:'Arial',fontBytes:null,fontLabel:'',standard:type==='qr'?'qrcode':'code128',showText:false,barPct:100,quiet:8,tracking:0,leading:1.15,overflow:'shrink',codeColor:'#000000'};state.fields.push(f);state.selected=f.id;drawFields();updatePanel()}
 $('addText').onclick=()=>addField('text');$('addBarcode').onclick=()=>addField('barcode');$('addQr').onclick=()=>addField('qr');$('remove').onclick=()=>{state.fields=state.fields.filter(f=>f.id!==state.selected);state.selected=null;drawFields();updatePanel()};
@@ -282,7 +281,6 @@ uxStyle.textContent=`
 .workflow li::before{content:attr(data-mark);font-weight:700;color:#88a2b5}
 .workflow li.done{border-color:#42623f;color:#c4f1dc}.workflow li.done::before{color:#b8f36b}
 .workflow li.current{border-color:#b8f36b;color:#fff;background:#233a35}
-#mapping{display:none}
 #alignmentGuides{position:absolute;inset:0;z-index:7;pointer-events:none}
 .alignment-guide{position:absolute;background:#ff4d67;box-shadow:0 0 2px #fff9}
 .alignment-guide.vertical{top:0;bottom:0;width:1px}
@@ -636,7 +634,9 @@ function captureUndoState(){
   selectionAnchor:state.selectionAnchor,
   pageNum:$('pageNum').value,
   pageSize:$('pageSize').value,
-  pendingLayoutFonts:[...(state.pendingLayoutFonts||[])]
+  pendingLayoutFonts:[...(state.pendingLayoutFonts||[])],
+  conditionRules:structuredClone(state.conditionRules||[]),
+  strictRules:!!state.strictRules
  };
 }
 function updateUndoButton(){
@@ -663,6 +663,7 @@ function undo(){
  state.selectedIds=new Set(snapshot.selectedIds);
  state.selectionAnchor=snapshot.selectionAnchor;
  state.pendingLayoutFonts=new Set(snapshot.pendingLayoutFonts);
+ if(snapshot.conditionRules){state.conditionRules=structuredClone(snapshot.conditionRules);state.strictRules=!!snapshot.strictRules;renderConditionRules()}
  $('pageNum').value=snapshot.pageNum;
  $('pageSize').value=snapshot.pageSize;
  drawFields();
@@ -676,7 +677,7 @@ document.addEventListener('input',event=>{
  if(Object.hasOwn(props,event.target.id))checkpointUndo(`input:${event.target.id}`);
 },true);
 document.addEventListener('change',event=>{
- if(['pageNum','pageSize','fontFile','layoutInput'].includes(event.target.id)){
+ if(['pageNum','pageSize','fontFile'].includes(event.target.id)){
   checkpointUndo();
  }
 },true);
@@ -826,12 +827,8 @@ async function restoreGrantedLayoutFonts(recordHistory=false){
  }
 }
 
-$('layoutInput').onchange=async event=>{
- const file=event.target.files?.[0];
- if(!file)return;
- try{
-  const layout=JSON.parse(await file.text());
-  if(!Array.isArray(layout.fields))throw Error('ไฟล์ไม่ถูกต้อง');
+async function applyLayoutData(layout,{restored=false}={}){
+  if(!layout||!Array.isArray(layout.fields))throw Error('ไฟล์ไม่ถูกต้อง');
   const fieldIdMap=new Map();
   state.fields=layout.fields.map(field=>{
    const id=++counter;
@@ -839,6 +836,7 @@ $('layoutInput').onchange=async event=>{
    return {...field,id,fontBytes:null};
   });
   state.conditionRules=Array.isArray(layout.pageRules)?layout.pageRules:[];
+  state.strictRules=!!layout.strictRules;
   for(const rule of state.conditionRules){
    if(Array.isArray(rule.boxColors)){
     for(const entry of rule.boxColors){
@@ -863,7 +861,7 @@ $('layoutInput').onchange=async event=>{
    await registerPreviewFace(field);
   }
   state.pendingLayoutFonts=new Set(state.fields.filter(field=>field.type==='text'&&field.family&&!field.fontBytes).map(field=>field.family));
-  if(layout.page)$('pageNum').value=layout.page;
+  if(layout.page){state.layoutPage=num(layout.page,1);if([...$('pageNum').options].some(option=>option.value===String(layout.page)))$('pageNum').value=String(layout.page)}
   drawFields();
   updatePanel();
   renderConditionRules();
@@ -872,13 +870,26 @@ $('layoutInput').onchange=async event=>{
   $('fontHelp').textContent=families.length
    ?`Layout ต้องการฟอนต์ ${families.join(', ')} • กดปุ่มเพื่อจับคู่อัตโนมัติ`
    :embeddedFonts.length?'โหลดฟอนต์ที่ฝังไว้ใน Layout แล้ว':'Layout ไม่มีข้อมูลฟอนต์';
-  status('โหลด Layout แล้ว'+(families.length?` • ต้องอนุญาตเข้าถึงฟอนต์ในเครื่องเพื่อใช้ ${families.join(', ')}`:''));
+  status((restored?'กู้คืน Layout ล่าสุดแล้ว':'โหลด Layout แล้ว')+(families.length?` • ต้องอนุญาตเข้าถึงฟอนต์ในเครื่องเพื่อใช้ ${families.join(', ')}`:''));
   await restoreGrantedLayoutFonts();
+}
+async function loadLayoutFile(file){
+ if(!file)return false;
+ try{
+  const layout=JSON.parse(await file.text());
+  checkpointUndo();
+  await applyLayoutData(layout);
+  setLoadedFile('layout',file.name);
+  return true;
  }catch(error){
   status('โหลด Layout ไม่ได้: '+error.message);
- }finally{
-  event.target.value='';
+  return false;
  }
+}
+$('layoutInput').onchange=async event=>{
+ const file=event.target.files?.[0];
+ event.target.value='';
+ await loadLayoutFile(file);
 };
 
 const livePreviewNav=$('livePreviewNav');
@@ -1157,18 +1168,19 @@ $(id).addEventListener('change',()=>{
  });
 }
 state.conditionRules=Array.isArray(state.conditionRules)?state.conditionRules:[];
-const pageRulePanel=document.createElement('div');
+state.strictRules=!!state.strictRules;
+const pageRulePanel=document.createElement('details');
 pageRulePanel.id='pageRulePanel';
-pageRulePanel.innerHTML='<h3>เงื่อนไขหน้าต้นแบบและสีกรอบ</h3><div class="hint">แต่ละแถวต้องตรงกับเงื่อนไขเดียว หากไม่มีกฎจะใช้ค่าปกติ สีตามเงื่อนไขใช้กับช่องข้อความที่เปิดกรอบแล้วเท่านั้น และสีพื้นที่ไม่เลือกจะโปร่งใส เงื่อนไขจะถูกบันทึกใน Layout</div><div id="pageRuleList"></div><button id="addPageRule" type="button">+ เพิ่มเงื่อนไข</button><div id="pageRulePreview" class="hint"></div>';
-const sourcePageRow=$('pageNum').parentElement.parentElement;
-sourcePageRow.insertAdjacentElement('afterend',pageRulePanel);
+pageRulePanel.innerHTML='<summary id="pageRuleTitle">เงื่อนไขหน้าต้นแบบและสีกรอบ</summary><div class="hint">ใช้เมื่อต้องการให้บางแถวใช้หน้าต้นแบบอื่น หรือเปลี่ยนสีกรอบข้อความ • ระบบตรวจเงื่อนไขจากบนลงล่างและใช้ข้อแรกที่ตรง • บันทึกไปกับ Layout</div><div id="pageRuleList"></div><button id="addPageRule" type="button">+ เพิ่มเงื่อนไข</button><div id="pageRuleFallback" class="rule-fallback"></div><label class="rule-strict"><input type="checkbox" id="strictRules"> หยุดสร้าง PDF ถ้ามีแถวที่ไม่ตรงเงื่อนไขใดเลย</label><div id="pageRulePreview" class="hint"></div>';
+$('layoutHeading').before(pageRulePanel);
+pageRulePanel.addEventListener('toggle',()=>{if(!pageRulePanel.open)pageRulePanel.dataset.userClosed='1'});
 const pageRuleList=$('pageRuleList');
 const pageRuleOperators=[
- ['startsWith','ขึ้นต้นด้วย'],['equals','เท่ากับ'],['contains','มีข้อความ'],['endsWith','ลงท้ายด้วย'],['greaterThan','มากกว่า'],['lessThan','น้อยกว่า']
+ ['equals','เท่ากับ'],['startsWith','ขึ้นต้นด้วย'],['contains','มีข้อความ'],['endsWith','ลงท้ายด้วย'],['greaterThan','มากกว่า'],['lessThan','น้อยกว่า']
 ];
 function pageRuleMatches(rule,row){
  if(!rule.column||!safe(rule.value).trim())return false;
- const cell=safe(row[rule.column]).trim();
+ const cell=getColumnValue(row,rule.column).trim();
  const expected=safe(rule.value).trim();
  if(rule.operator==='greaterThan'||rule.operator==='lessThan'){
   const parseNumber=value=>{
@@ -1182,37 +1194,45 @@ function pageRuleMatches(rule,row){
   return rule.operator==='greaterThan'?actual>threshold:actual<threshold;
  }
  const actualText=cell.toLocaleLowerCase(),expectedText=expected.toLocaleLowerCase();
- if(rule.operator==='startsWith')return actualText.startsWith(expectedText);
- if(rule.operator==='equals')return actualText===expectedText;
- if(rule.operator==='contains')return actualText.includes(expectedText);
- if(rule.operator==='endsWith')return actualText.endsWith(expectedText);
+ const operator=rule.operator||'startsWith';
+ if(operator==='startsWith')return actualText.startsWith(expectedText);
+ if(operator==='equals')return actualText===expectedText;
+ if(operator==='contains')return actualText.includes(expectedText);
+ if(operator==='endsWith')return actualText.endsWith(expectedText);
  return false;
 }
+function firstMatchingRule(row){
+ const rules=state.conditionRules||[];
+ for(let index=0;index<rules.length;index++)if(pageRuleMatches(rules[index],row))return index;
+ return -1;
+}
+function templatePageCount(){return state.pdfJs?.numPages||Math.max(1,$('pageNum').options.length)}
+// First matching rule wins. Rows matching no rule use the normal template page,
+// unless "strict" mode is on (the previous behaviour).
 function resolvePageRoute(row,rowNumber){
  const rules=state.conditionRules||[];
- const pageCount=state.pdfJs?.numPages||Math.max(1,$('pageNum').options.length);
- if(!rules.length){
-  const page=num($('pageNum').value,1);
-  return Number.isInteger(page)&&page>=1&&page<=pageCount?{page}:{error:`แถว ${rowNumber}: หมายเลขหน้าต้นแบบไม่ถูกต้อง`};
+ const pageCount=templatePageCount();
+ const basePage=num($('pageNum').value,1);
+ const index=firstMatchingRule(row);
+ if(index<0){
+  if(state.strictRules&&rules.length)return {error:`แถว ${rowNumber}: ไม่ตรงกับเงื่อนไขใดเลย`};
+  return Number.isInteger(basePage)&&basePage>=1&&basePage<=pageCount?{page:basePage,boxColors:[],ruleIndex:-1}:{error:`แถว ${rowNumber}: หมายเลขหน้าต้นแบบไม่ถูกต้อง`};
  }
- const matches=rules.map((rule,index)=>pageRuleMatches(rule,row)?index+1:0).filter(Boolean);
- if(!matches.length)return {error:`แถว ${rowNumber}: ไม่มีเงื่อนไขตรงกับข้อมูล`};
- if(matches.length>1)return {error:`แถว ${rowNumber}: ตรงกับหลายเงื่อนไข (${matches.map(i=>'ข้อ '+i).join(', ')})`};
- const page=num(rules[matches[0]-1].page,0);
- if(!Number.isInteger(page)||page<1||page>pageCount)return {error:`แถว ${rowNumber}: หมายเลขหน้าของเงื่อนไขไม่ถูกต้อง`};
- const boxColors=rules[matches[0]-1].boxColors||[];
- if(!Array.isArray(boxColors))return {error:`แถว ${rowNumber}: การตั้งค่าสีกรอบไม่ถูกต้อง`};
+ const rule=rules[index];
+ const page=num(rule.page,basePage);
+ if(!Number.isInteger(page)||page<1||page>pageCount)return {error:`แถว ${rowNumber}: หน้าต้นแบบของเงื่อนไขข้อ ${index+1} ไม่มีใน PDF`};
+ const boxColors=[];
  const seen=new Set();
- for(const entry of boxColors){
-  if(!entry||typeof entry!=='object')return {error:`แถว ${rowNumber}: การตั้งค่าสีกรอบไม่ถูกต้อง`};
+ for(const entry of Array.isArray(rule.boxColors)?rule.boxColors:[]){
+  if(!entry||entry.fieldId==null||entry.fieldId==='')continue;
   const field=state.fields.find(item=>String(item.id)===String(entry.fieldId));
-  if(!field||field.type!=='text')return {error:`แถว ${rowNumber}: ไม่พบช่องข้อความในเงื่อนไขข้อ ${matches[0]}`};
-  if(seen.has(String(field.id)))return {error:`แถว ${rowNumber}: ช่อง ${field.name} ถูกกำหนดสีซ้ำในเงื่อนไขข้อ ${matches[0]}`};
+  if(!field||field.type!=='text')return {error:`แถว ${rowNumber}: ไม่พบช่องข้อความในเงื่อนไขข้อ ${index+1} กรุณาเลือกช่องใหม่`};
+  if(seen.has(String(field.id)))return {error:`แถว ${rowNumber}: ช่อง ${field.name} ถูกกำหนดสีซ้ำในเงื่อนไขข้อ ${index+1}`};
   seen.add(String(field.id));
-  if((entry.border!=null||entry.fill!=null)&&!field.boxEnabled)return {error:`แถว ${rowNumber}: กรุณาเปิดกรอบข้อความสำหรับช่อง ${field.name}`};
   if([entry.border,entry.fill].some(color=>color!=null&&!/^#[\da-f]{6}$/i.test(color)))return {error:`แถว ${rowNumber}: สีกรอบของช่อง ${field.name} ไม่ถูกต้อง`};
+  boxColors.push(entry);
  }
- return {page,boxColors};
+ return {page,boxColors,ruleIndex:index};
 }
 function ruleBoxColorsForField(route,field){
  const entry=route.boxColors?.find(item=>String(item.fieldId)===String(field.id));
@@ -1221,236 +1241,191 @@ function ruleBoxColorsForField(route,field){
  if(entry?.fill!=null)colors.boxFillColor=entry.fill;
  return colors;
 }
-function renderConditionRules(){
- const pageCount=state.pdfJs?.numPages||Math.max(1,$('pageNum').options.length);
- pageRulePanel.hidden=!state.fields.length&&pageCount<2;
- pageRuleList.replaceChildren();
- for(const [index,rule] of (state.conditionRules||[]).entries()){
-  const card=document.createElement('div');
-  card.style.cssText='border:1px solid #3a5162;border-radius:8px;padding:10px;margin:8px 0';
-  const conditionRow=document.createElement('div');
-  conditionRow.className='row';
-  const column=document.createElement('select');
-  column.setAttribute('aria-label',`คอลัมน์เงื่อนไข ${index+1}`);
-  column.add(new Option('เลือกคอลัมน์', ''));
-  state.cols.forEach(name=>column.add(new Option(name,name)));
-  column.value=rule.column||'';
-  const operator=document.createElement('select');
-  operator.setAttribute('aria-label',`ตัวดำเนินการเงื่อนไข ${index+1}`);
-  pageRuleOperators.forEach(([value,label])=>operator.add(new Option(label,value)));
-  operator.value=rule.operator||'startsWith';
-  conditionRow.append(column,operator);
-  const expected=document.createElement('input');
-  expected.type='text';
-  expected.value=rule.value||'';
-  expected.placeholder='ค่าที่ใช้เปรียบเทียบ';
-  expected.setAttribute('aria-label',`ค่าเงื่อนไข ${index+1}`);
-  const fieldLabel=document.createElement('label');
-  fieldLabel.textContent='ช่องเป้าหมาย (เลือกช่องเดียว; เลือก “ไม่เปลี่ยนช่อง” หากปรับเฉพาะหน้า PDF)';
-  const fieldSelect=document.createElement('select');
-  fieldSelect.setAttribute('aria-label',`ช่องเป้าหมายเงื่อนไข ${index+1}`);
-  fieldSelect.add(new Option('ไม่เปลี่ยนช่อง (ปรับเฉพาะหน้า PDF)',''));
-  state.fields.forEach(field=>fieldSelect.add(new Option(field.name,field.id)));
-  fieldSelect.value=rule.fieldId==null?'':String(rule.fieldId);
-  const actions=ruleActions(rule);
-  const actionList=document.createElement('div');
-  actionList.style.cssText='display:grid;gap:6px;margin:8px 0';
-  const renderActions=()=>{
-   actionList.replaceChildren();
-   actions.slice(0,3).forEach((action,actionIndex)=>{
-    const row=document.createElement('div');
-    row.className='row';
-    const property=document.createElement('select');
-    property.setAttribute('aria-label',`รายการปรับ ${actionIndex+1} เงื่อนไข ${index+1}`);
-    property.add(new Option('เลือกสิ่งที่จะปรับ',''));
-    const target=state.fields.find(field=>String(field.id)===String(rule.fieldId));
-    const definitions=rulePropertyDefinitions.filter(item=>item.key==='page'||(target&&(!item.fields||item.fields.includes(target.type))));
-    for(const item of definitions){
-     const option=new Option(item.label,item.key);
-     if(actions.some((other,i)=>i!==actionIndex&&other.property===item.key))option.disabled=true;
-     property.add(option);
-    }
-    property.value=action.property||'';
-    const definition=rulePropertyDefinitions.find(item=>item.key===action.property);
-    let valueControl;
-    if(definition?.type==='page'){
-     valueControl=document.createElement('select');
-     valueControl.add(new Option('เลือกหน้า',''));
-     for(let n=1;n<=pageCount;n++)valueControl.add(new Option('หน้า '+n,n));
-     valueControl.value=action.value==null?'':String(action.value);
-    }else if(definition?.type==='font'){
-     valueControl=document.createElement('select');
-     valueControl.add(new Option('เลือกฟอนต์จากช่องข้อความ',''));
-     state.fields.filter(field=>field.type==='text'&&field.fontBytes).forEach(field=>valueControl.add(new Option(`${field.name} • ${field.fontLabel||field.family}`,field.id)));
-     valueControl.value=action.value==null?'':String(action.value);
-    }else if(definition?.type==='column'){
-     valueControl=document.createElement('select');
-     valueControl.add(new Option('ไม่ผูกคอลัมน์ (ใช้ข้อความคงที่)',''));
-     state.cols.forEach(name=>valueControl.add(new Option(name,name)));
-     valueControl.value=action.value||'';
-    }else if(definition?.type==='select'){
-     valueControl=document.createElement('select');
-     valueControl.add(new Option('เลือกค่า',''));
-     definition.options.forEach(([value,label])=>valueControl.add(new Option(label,value)));
-     valueControl.value=action.value==null?'':String(action.value);
-    }else{
-     valueControl=document.createElement('input');
-     valueControl.type=definition?.type==='checkbox'?'checkbox':definition?.type||'text';
-     if(valueControl.type==='checkbox')valueControl.checked=!!action.value;
-     else valueControl.value=action.value??'';
-     if(valueControl.type==='number'){
-      valueControl.step=['x','y','w','h','fontSize','tracking','leading','boxWidth','boxPadding','quiet'].includes(action.property)?'0.1':'1';
-      if(['w','h','fontSize','boxWidth'].includes(action.property))valueControl.min='0.1';
-     }
-    }
-    valueControl.setAttribute('aria-label',`ค่า override ${actionIndex+1} เงื่อนไข ${index+1}`);
-    valueControl.disabled=!definition;
-    const removeAction=document.createElement('button');
-    removeAction.type='button';
-    removeAction.textContent='−';
-    removeAction.title='ลบรายการนี้';
-    removeAction.style.width='42px';
-    removeAction.onclick=()=>{actions.splice(actionIndex,1);rule.actions=actions;renderActions();drawPage()};
-    property.onchange=()=>{
-     action.property=property.value;
-     action.value=defaultRuleValue(property.value,state.fields.find(field=>String(field.id)===String(rule.fieldId)));
-     rule.actions=actions;
-     renderActions();
-     drawPage();
-    };
-    const setValue=()=>{
-     action.value=valueControl.type==='checkbox'?valueControl.checked:valueControl.type==='number'?num(valueControl.value,0):valueControl.value;
-     rule.actions=actions;
-     drawPage();
-    };
-    valueControl.oninput=setValue;
-    valueControl.onchange=setValue;
-    row.append(property,valueControl,removeAction);
-    actionList.append(row);
-   });
-  };
-  if(!Array.isArray(rule.actions)){
-   rule.actions=actions;
-   if(rule.page)rule.fieldId=null;
-  }
-  renderActions();
-  const addAction=document.createElement('button');
-  addAction.type='button';
-  addAction.textContent='+ เพิ่มรายการปรับ (สูงสุด 3)';
-  addAction.disabled=actions.length>=3;
-  addAction.onclick=()=>{actions.push({property:'',value:''});rule.actions=actions;renderActions()};
-  const remove=document.createElement('button');
-  remove.type='button';
-  remove.textContent='ลบเงื่อนไข';
-  remove.onclick=()=>{state.conditionRules.splice(index,1);renderConditionRules();drawPage()};
-  card.append(conditionRow,expected,fieldLabel,fieldSelect,actionList,addAction,remove);
-  column.onchange=()=>{rule.column=column.value;drawPage()};
-  operator.onchange=()=>{rule.operator=operator.value;drawPage()};
-  expected.oninput=()=>{rule.value=expected.value;drawPage()};
-  fieldSelect.onchange=()=>{rule.fieldId=fieldSelect.value||null;renderConditionRules();drawPage()};
-  pageRuleList.append(card);
+function enableBoxForColorEntry(entry){
+ const field=state.fields.find(item=>String(item.id)===String(entry.fieldId));
+ if(field&&field.type==='text'&&(entry.border!=null||entry.fill!=null)&&!field.boxEnabled){
+  field.boxEnabled=true;
+  updatePanel();
  }
- $('pageRulePreview').textContent=state.conditionRules.length?'กฎที่ตรงกับแถวเดียวกันจะรวมผลกัน; รายการที่ซ้ำกันใช้ค่าจากกฎลำดับหลัง • แต่ละข้อปรับได้ไม่เกิน 3 รายการ':'ยังไม่มีเงื่อนไข; ใช้หน้าต้นแบบและคุณสมบัติช่องตามค่าปกติ';
 }
-renderConditionRules=function(){
- const pageCount=state.pdfJs?.numPages||Math.max(1,$('pageNum').options.length);
- pageRulePanel.hidden=pageCount<2&&!state.fields.some(field=>field.type==='text');
+function uniqueColumnValues(column,limit=300){
+ const values=new Set();
+ for(const row of state.rows){
+  const value=getColumnValue(row,column).trim();
+  if(value)values.add(value);
+  if(values.size>=limit)break;
+ }
+ return [...values].sort((a,b)=>a.localeCompare(b,'th',{numeric:true}));
+}
+let ruleStatElements=[];
+function updateRuleStats(){
+ const rules=state.conditionRules||[];
+ const matched=rules.map(()=>0),used=rules.map(()=>0);
+ let unmatched=0;
+ for(const row of state.rows){
+  let first=-1;
+  rules.forEach((rule,index)=>{if(pageRuleMatches(rule,row)){matched[index]++;if(first<0)first=index}});
+  if(first<0)unmatched++;else used[first]++;
+ }
+ ruleStatElements.forEach((element,index)=>{
+  if(!element)return;
+  const rule=rules[index];
+  if(!state.rows.length){element.textContent='นำเข้า Excel เพื่อดูจำนวนแถวที่ตรง';element.className='rule-stat';return}
+  if(!rule.column||!safe(rule.value).trim()){element.textContent='เลือกคอลัมน์และใส่ค่าที่ต้องการ';element.className='rule-stat';return}
+  if(!matched[index]){element.textContent='ยังไม่ตรงกับแถวใด ตรวจคำสะกดหรือเลือกจากรายการ';element.className='rule-stat warn';return}
+  const skipped=matched[index]-used[index];
+  element.textContent=`ตรง ${matched[index]} แถว`+(skipped?` • ใช้จริง ${used[index]} แถว (${skipped} แถวตรงกับข้อก่อนหน้าแล้ว)`:'');
+  element.className='rule-stat ok';
+ });
+ const fallback=$('pageRuleFallback');
+ if(!rules.length){fallback.textContent='';return}
+ const base=num($('pageNum').value,1);
+ fallback.textContent=state.rows.length
+  ?`กรณีอื่น ๆ: ${unmatched} แถว → `+(state.strictRules?(unmatched?'จะหยุดสร้าง PDF':'ไม่มีแถวที่ถูกหยุด'):`ใช้หน้า ${base} (หน้าปกติ) และสีกรอบปกติ`)
+  :`กรณีอื่น ๆ → `+(state.strictRules?'หยุดสร้าง PDF':`ใช้หน้า ${base} (หน้าปกติ) และสีกรอบปกติ`);
+ fallback.classList.toggle('warn',state.strictRules&&unmatched>0);
+}
+let ruleRedrawTimer=null;
+function scheduleRuleRedraw(){clearTimeout(ruleRedrawTimer);ruleRedrawTimer=setTimeout(()=>drawPage(),150)}
+function ruleText(text){const span=document.createElement('span');span.className='rule-word';span.textContent=text;return span}
+function renderConditionRules(){
+ const pageCount=templatePageCount();
+ const rules=state.conditionRules||[];
+ pageRulePanel.hidden=pageCount<2&&!state.fields.some(field=>field.type==='text')&&!rules.length;
+ if(rules.length&&!pageRulePanel.open&&!pageRulePanel.dataset.userClosed)pageRulePanel.open=true;
+ $('pageRuleTitle').textContent=rules.length?`เงื่อนไขหน้าต้นแบบและสีกรอบ (${rules.length} ข้อ)`:'เงื่อนไขหน้าต้นแบบและสีกรอบ';
+ $('strictRules').checked=!!state.strictRules;
+ $('strictRules').parentElement.hidden=!rules.length;
  pageRuleList.replaceChildren();
- for(const [index,rule] of (state.conditionRules||[]).entries()){
+ ruleStatElements=[];
+ const textFields=state.fields.filter(field=>field.type==='text');
+ rules.forEach((rule,index)=>{
   const card=document.createElement('div');
-  card.style.cssText='border:1px solid #d5dce7;border-radius:8px;padding:10px;margin:8px 0';
-  const firstRow=document.createElement('div');
-  firstRow.className='row';
+  card.className='rule-card';
+  const head=document.createElement('div');
+  head.className='rule-head';
+  const title=document.createElement('strong');
+  title.textContent=`ข้อ ${index+1}`;
+  const tools=document.createElement('span');
+  const makeTool=(label,text,disabled,action)=>{
+   const button=document.createElement('button');
+   button.type='button';button.textContent=text;button.title=label;button.setAttribute('aria-label',`${label} ข้อ ${index+1}`);
+   button.disabled=disabled;button.onclick=action;return button;
+  };
+  const move=delta=>{const target=index+delta;[rules[index],rules[target]]=[rules[target],rules[index]];renderConditionRules();drawPage()};
+  tools.append(
+   makeTool('เลื่อนขึ้น','↑',index===0,()=>move(-1)),
+   makeTool('เลื่อนลง','↓',index===rules.length-1,()=>move(1)),
+   makeTool('ลบเงื่อนไข','✕',false,()=>{rules.splice(index,1);renderConditionRules();drawPage()})
+  );
+  head.append(title,tools);
+  const condition=document.createElement('div');
+  condition.className='rule-line';
   const column=document.createElement('select');
   column.setAttribute('aria-label',`คอลัมน์เงื่อนไข ${index+1}`);
   column.add(new Option('เลือกคอลัมน์',''));
   state.cols.forEach(name=>column.add(new Option(name,name)));
+  if(rule.column&&!state.cols.includes(rule.column))column.add(new Option(`${rule.column} (ไม่พบใน Excel)`,rule.column));
   column.value=rule.column||'';
   const operator=document.createElement('select');
   operator.setAttribute('aria-label',`ตัวดำเนินการเงื่อนไข ${index+1}`);
   pageRuleOperators.forEach(([value,label])=>operator.add(new Option(label,value)));
   operator.value=rule.operator||'startsWith';
-  firstRow.append(column,operator);
-  const secondRow=document.createElement('div');
-  secondRow.className='row';
   const expected=document.createElement('input');
   expected.type='text';
   expected.value=rule.value||'';
-  expected.placeholder='ค่าที่ใช้เปรียบเทียบ';
+  expected.placeholder='พิมพ์หรือเลือกค่า';
   expected.setAttribute('aria-label',`ค่าเงื่อนไข ${index+1}`);
+  const listId=`pageRuleValues${index}`;
+  const datalist=document.createElement('datalist');
+  datalist.id=listId;
+  if(rule.column)uniqueColumnValues(rule.column).forEach(value=>datalist.append(new Option(value)));
+  expected.setAttribute('list',listId);
+  condition.append(ruleText('ถ้า'),column,operator,expected,datalist);
+  const result=document.createElement('div');
+  result.className='rule-line';
   const page=document.createElement('select');
   page.setAttribute('aria-label',`หน้าต้นแบบเงื่อนไข ${index+1}`);
-  for(let n=1;n<=pageCount;n++)page.add(new Option('ใช้หน้า '+n,n));
-  page.value=String(rule.page||1);
-  secondRow.append(expected,page);
-  const remove=document.createElement('button');
-  remove.type='button';
-  remove.textContent='ลบเงื่อนไข';
-  remove.onclick=()=>{state.conditionRules.splice(index,1);renderConditionRules();drawPage()};
+  for(let n=1;n<=pageCount;n++)page.add(new Option('หน้า '+n,n));
+  if(rule.page>pageCount)page.add(new Option(`หน้า ${rule.page} (ไม่มีใน PDF)`,rule.page));
+  page.value=String(rule.page||num($('pageNum').value,1));
+  result.append(ruleText('→ ใช้หน้าต้นแบบ'),page);
   const colorList=document.createElement('div');
-  const boxColors=Array.isArray(rule.boxColors)?rule.boxColors:[];
+  const boxColors=Array.isArray(rule.boxColors)?rule.boxColors:(rule.boxColors=[]);
   boxColors.forEach((entry,colorIndex)=>{
-   const group=document.createElement('div');
-   group.style.cssText='border-top:1px solid #496074;margin-top:8px;padding-top:4px';
-   const fieldLabel=document.createElement('label');
-   fieldLabel.textContent='ช่องข้อความที่เปลี่ยนสีกรอบ';
+   const line=document.createElement('div');
+   line.className='rule-line rule-color';
    const fieldSelect=document.createElement('select');
    fieldSelect.setAttribute('aria-label',`ช่องสีกรอบ ${colorIndex+1} เงื่อนไข ${index+1}`);
    fieldSelect.add(new Option('เลือกช่องข้อความ',''));
-   state.fields.filter(field=>field.type==='text').forEach(field=>fieldSelect.add(new Option(field.name+(field.boxEnabled?'':' (ยังไม่เปิดกรอบ)'),field.id)));
-   if(entry.fieldId!=null&&!state.fields.some(field=>field.type==='text'&&String(field.id)===String(entry.fieldId)))fieldSelect.add(new Option('ไม่พบช่องเดิม กรุณาเลือกใหม่',entry.fieldId));
+   textFields.forEach(field=>fieldSelect.add(new Option(field.name+(field.boxEnabled?'':' (จะเปิดกรอบให้)'),field.id)));
+   if(entry.fieldId!=null&&entry.fieldId!==''&&!textFields.some(field=>String(field.id)===String(entry.fieldId)))fieldSelect.add(new Option('ไม่พบช่องเดิม กรุณาเลือกใหม่',entry.fieldId));
    fieldSelect.value=entry.fieldId==null?'':String(entry.fieldId);
-   fieldSelect.onchange=()=>{entry.fieldId=fieldSelect.value||null;drawPage()};
-   group.append(fieldLabel,fieldSelect);
-   for(const [key,label,defaultColor] of [['border','เปลี่ยนสีเส้นขอบ','#333333'],['fill','เปลี่ยนสีพื้น','#ffffff']]){
-    const colorRow=document.createElement('div');
-    colorRow.className='row';
+   fieldSelect.onchange=()=>{entry.fieldId=fieldSelect.value||null;enableBoxForColorEntry(entry);renderConditionRules();drawPage()};
+   line.append(ruleText('และเปลี่ยนสีกรอบ'),fieldSelect);
+   for(const [key,label,defaultColor] of [['border','เส้นขอบ','#333333'],['fill','พื้น','#ffffff']]){
     const toggleLabel=document.createElement('label');
+    toggleLabel.className='rule-color-toggle';
     const toggle=document.createElement('input');
     toggle.type='checkbox';
     toggle.checked=entry[key]!=null;
-    toggle.setAttribute('aria-label',`${label} ${colorIndex+1} เงื่อนไข ${index+1}`);
-    toggleLabel.append(toggle,document.createTextNode(' '+label));
+    toggle.setAttribute('aria-label',`เปลี่ยนสี${label} ${colorIndex+1} เงื่อนไข ${index+1}`);
     const color=document.createElement('input');
     color.type='color';
     color.value=/^#[\da-f]{6}$/i.test(entry[key]||'')?entry[key]:defaultColor;
     color.disabled=!toggle.checked;
-    color.setAttribute('aria-label',`ค่าสี ${label} ${colorIndex+1} เงื่อนไข ${index+1}`);
-    toggle.onchange=()=>{entry[key]=toggle.checked?color.value:null;color.disabled=!toggle.checked;drawPage()};
-    color.oninput=()=>{entry[key]=color.value;drawPage()};
-    colorRow.append(toggleLabel,color);
-    group.append(colorRow);
+    color.setAttribute('aria-label',`ค่าสี${label} ${colorIndex+1} เงื่อนไข ${index+1}`);
+    toggle.onchange=()=>{entry[key]=toggle.checked?color.value:null;color.disabled=!toggle.checked;enableBoxForColorEntry(entry);drawPage()};
+    color.oninput=()=>{entry[key]=color.value;scheduleRuleRedraw()};
+    toggleLabel.append(toggle,document.createTextNode(' '+label+' '),color);
+    line.append(toggleLabel);
    }
    const removeColor=document.createElement('button');
    removeColor.type='button';
-   removeColor.textContent='ลบการเปลี่ยนสีช่องนี้';
+   removeColor.textContent='✕';
+   removeColor.title='เลิกเปลี่ยนสีช่องนี้';
+   removeColor.className='rule-icon';
    removeColor.onclick=()=>{boxColors.splice(colorIndex,1);renderConditionRules();drawPage()};
-   group.append(removeColor);
-   colorList.append(group);
+   line.append(removeColor);
+   colorList.append(line);
   });
   const addColor=document.createElement('button');
   addColor.type='button';
-  addColor.textContent='+ เพิ่มช่องเปลี่ยนสีกรอบ';
-  addColor.onclick=()=>{rule.boxColors=boxColors;boxColors.push({fieldId:null,border:null,fill:null});renderConditionRules();drawPage()};
-  card.append(firstRow,secondRow,colorList,addColor,remove);
-  column.onchange=()=>{rule.column=column.value;drawPage()};
-  operator.onchange=()=>{rule.operator=operator.value;drawPage()};
-  expected.oninput=()=>{rule.value=expected.value;drawPage()};
+  addColor.className='rule-add-color';
+  addColor.textContent='+ เปลี่ยนสีกรอบช่องข้อความ';
+  addColor.disabled=!textFields.length;
+  addColor.onclick=()=>{
+   const entry={fieldId:textFields.length===1?textFields[0].id:null,border:'#333333',fill:null};
+   boxColors.push(entry);enableBoxForColorEntry(entry);renderConditionRules();drawPage();
+  };
+  const stat=document.createElement('div');
+  stat.className='rule-stat';
+  ruleStatElements[index]=stat;
+  card.append(head,condition,result,colorList,addColor,stat);
+  column.onchange=()=>{rule.column=column.value;renderConditionRules();drawPage()};
+  operator.onchange=()=>{rule.operator=operator.value;updateRuleStats();drawPage()};
+  expected.oninput=()=>{rule.value=expected.value;updateRuleStats();scheduleRuleRedraw()};
   page.onchange=()=>{rule.page=Number(page.value);drawPage()};
   pageRuleList.append(card);
- }
- $('pageRulePreview').textContent=state.conditionRules.length?'ตัวอย่างแถวปัจจุบันจะแสดงหน้าและสีกรอบที่ตรงกับเงื่อนไข':'ยังไม่มีเงื่อนไข; ใช้หน้าต้นแบบและสีกรอบปกติ';
-};
+ });
+ updateRuleStats();
+ if(!rules.length)$('pageRulePreview').textContent='ยังไม่มีเงื่อนไข • ทุกแถวใช้หน้าต้นแบบและสีกรอบปกติ';
+}
+$('strictRules').onchange=()=>{state.strictRules=$('strictRules').checked;updateRuleStats();drawPage()};
 $('addPageRule').onclick=()=>{
- state.conditionRules.push({column:state.cols[0]||'',operator:'startsWith',value:'',page:num($('pageNum').value,1)});
+ const column=state.cols[0]||'';
+ state.conditionRules.push({column,operator:'equals',value:'',page:num($('pageNum').value,1),boxColors:[]});
+ pageRulePanel.open=true;
  renderConditionRules();
+ pageRuleList.lastElementChild?.querySelector('input[type="text"]')?.focus();
 };
 const drawPageWithoutRules=drawPage;
 let editorPageRenderToken=0;
 drawPage=async function(){
  if(!state.pdfJs){await drawPageWithoutRules();return}
  const token=++editorPageRenderToken;
- const route=resolvePageRoute(firstRow(),num($('rowIndex').value,1));
+ const previewRowNumber=state.livePreview?state.livePageNum:num($('rowIndex').value,1);
+ const route=resolvePageRoute(firstRow(),previewRowNumber);
  const pageNumber=route.page||num($('pageNum').value,1);
  try{
   const page=await state.pdfJs.getPage(pageNumber);
@@ -1477,7 +1452,8 @@ drawPage=async function(){
   canvas.height=rendered.height;
   canvas.getContext('2d').drawImage(rendered,0,0);
   drawFields();
-  $('pageRulePreview').textContent=route.error?route.error:`ตัวอย่างแถวปัจจุบันใช้หน้าต้นแบบ ${pageNumber}`;
+  if(state.conditionRules.length)$('pageRulePreview').textContent=route.error?route.error:`แถวตัวอย่าง ${previewRowNumber} ใช้หน้าต้นแบบ ${pageNumber}`+(route.ruleIndex>=0?` ตามเงื่อนไขข้อ ${route.ruleIndex+1}`:' (หน้าปกติ)');
+  updateRuleStats();
  }catch(error){
   if(token===editorPageRenderToken)status('แสดงหน้าต้นแบบไม่สำเร็จ: '+error.message);
  }
@@ -1487,7 +1463,6 @@ $('rowIndex').oninput=drawPage;
 const readSheetWithoutRules=readSheet;
 readSheet=function(){readSheetWithoutRules();renderConditionRules();drawPage()};
 $('sheetSelect').onchange=readSheet;
-$('pdfInput').addEventListener('change',()=>setTimeout(renderConditionRules,0));
 renderConditionRules();
 refreshWorkflow();
 
@@ -1503,23 +1478,31 @@ function base64ToBytes(data){
  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
  return bytes;
 }
-$('saveLayout').onclick=()=>{
+const base64Cache=new WeakMap();
+function cachedBase64(bytes){
+ if(!base64Cache.has(bytes))base64Cache.set(bytes,bytesToBase64(bytes));
+ return base64Cache.get(bytes);
+}
+function buildLayout(){
  const fonts=[],fontIndex=new Map();
  const fields=state.fields.map(({fontBytes,_measureFace,previewFamily,...rest})=>{
   const field={...rest};
   if(field.type==='text'&&fontBytes){
    if(!fontIndex.has(fontBytes)){
     fontIndex.set(fontBytes,fonts.length);
-    fonts.push({family:field.family||'',label:field.fontLabel||field.family||'',data:bytesToBase64(fontBytes)});
+    fonts.push({family:field.family||'',label:field.fontLabel||field.family||'',data:cachedBase64(fontBytes)});
    }
    field.fontRef=fontIndex.get(fontBytes);
   }
   return field;
  });
- const layout={version:2,fields,fonts,page:$('pageNum').value,pageRules:state.conditionRules||[]};
+ return {version:2,fields,fonts,page:$('pageNum').value,pageRules:state.conditionRules||[],strictRules:!!state.strictRules};
+}
+$('saveLayout').onclick=()=>{
+ const layout=buildLayout();
  download(new Blob([JSON.stringify(layout,null,2)],{type:'application/json'}),'pdf-bulk-layout.json');
  const missing=state.fields.filter(field=>field.type==='text'&&!field.fontBytes).length;
- status(`บันทึก Layout แล้ว • ฝังฟอนต์ ${fonts.length} ไฟล์`+(missing?` • มี ${missing} ช่องข้อความที่ยังไม่ได้เลือกฟอนต์`:''));
+ status(`บันทึก Layout แล้ว • ฝังฟอนต์ ${layout.fonts.length} ไฟล์`+(missing?` • มี ${missing} ช่องข้อความที่ยังไม่ได้เลือกฟอนต์`:''));
 };
 
 // ---- Center-screen dialog when text fields still have no embeddable font ----
@@ -1556,4 +1539,231 @@ $('fontDialogPick').onclick=()=>{
  $('listFonts').scrollIntoView({block:'center',behavior:'smooth'});
  chooseLocalFont();
 };
+
+// ---- Easier file loading: one drop zone / picker for PDF, Excel/CSV and Layout ----
+const easyStyle=document.createElement('style');
+easyStyle.textContent=`
+.drop-zone{border:2px dashed #496074;border-radius:10px;padding:16px 12px;text-align:center;cursor:pointer;color:#e5edf4;background:#172533;line-height:1.5;transition:border-color .15s,background .15s}
+.drop-zone span{display:block;color:#a5b5c5;font-size:12px;margin-top:3px}
+.drop-zone:hover,.drop-zone:focus-visible,.drop-zone.dragging{border-color:#b8f36b;background:#233a35;outline:none}
+.loaded-files{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;font-size:12px}
+.loaded-files li{display:flex;gap:6px;align-items:baseline;color:#a5b5c5}
+.loaded-files li.ok{color:#c4f1dc}
+.loaded-files li b{flex:none}
+.loaded-files li span{overflow-wrap:anywhere}
+.row-nav{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 8px;font-size:13px;color:#a5b5c5}
+.row-nav[hidden]{display:none!important}
+.row-nav button{width:auto;min-width:40px;margin:0;padding:5px 10px}
+.row-nav input{width:64px;padding:5px;text-align:center}
+#pageRulePanel{margin:12px 0;border:1px solid #304355;border-radius:8px;padding:8px 10px}
+#pageRulePanel[hidden]{display:none!important}
+#pageRulePanel>summary{cursor:pointer;font-weight:700;padding:2px 0}
+#pageRulePanel[open]>summary{margin-bottom:6px}
+.rule-card{border:1px solid #3a5162;border-radius:8px;padding:8px 10px;margin:8px 0;background:#172533}
+.rule-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.rule-head button,.rule-icon{width:auto;min-width:32px;margin:0 0 0 4px;padding:4px 8px}
+.rule-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
+.rule-line select,.rule-line input[type=text]{flex:1 1 110px;min-width:0;width:auto}
+.rule-word{color:#b8f36b;font-weight:700;font-size:12px;white-space:nowrap}
+.rule-color{border-top:1px dashed #3a5162;padding-top:6px}
+.rule-color-toggle{display:inline-flex;align-items:center;gap:3px;margin:0;font-size:12px;white-space:nowrap}
+.rule-color-toggle input[type=color]{width:34px;height:26px;padding:0}
+.rule-add-color{font-size:12px;padding:6px}
+.rule-stat{font-size:12px;color:#a5b5c5;margin-top:4px}
+.rule-stat.ok{color:#c4f1dc}
+.rule-stat.warn,.rule-fallback.warn{color:#ffb86b}
+.rule-fallback{font-size:12px;color:#c4f1dc;margin:6px 0}
+.rule-strict{font-size:12px;display:flex;align-items:center;gap:6px}
+.rule-strict[hidden]{display:none!important}
+`;
+document.head.append(easyStyle);
+
+state.loadedFiles={};
+function renderLoadedFiles(){
+ const list=$('loadedFiles');
+ const items=[['pdf','PDF ต้นแบบ'],['data','ข้อมูล Excel/CSV'],['layout','Layout']];
+ list.replaceChildren(...items.filter(([kind])=>kind!=='layout'||state.loadedFiles.layout).map(([kind,label])=>{
+  const info=state.loadedFiles[kind];
+  const item=document.createElement('li');
+  item.className=info?'ok':'';
+  const mark=document.createElement('b');
+  mark.textContent=info?'✓':'○';
+  const text=document.createElement('span');
+  text.textContent=info?`${label}: ${info.name}${info.detail?` • ${info.detail}`:''}`:`${label}: ยังไม่ได้เลือก`;
+  item.append(mark,text);
+  return item;
+ }));
+}
+function setLoadedFile(kind,name,detail=''){
+ if(name)state.loadedFiles[kind]={name,detail};
+ else delete state.loadedFiles[kind];
+ renderLoadedFiles();
+ refreshWorkflow();
+}
+const fileKind=file=>{
+ const name=file.name.toLowerCase();
+ if(name.endsWith('.pdf')||file.type==='application/pdf')return 'pdf';
+ if(/\.(xlsx|xls|csv)$/.test(name))return 'data';
+ if(name.endsWith('.json'))return 'layout';
+ return '';
+};
+async function loadFiles(fileList){
+ const files=[...fileList];
+ if(!files.length)return;
+ const pick=kind=>files.filter(file=>fileKind(file)===kind);
+ const pdfs=pick('pdf'),data=pick('data'),layouts=pick('layout');
+ const unsupported=files.filter(file=>!fileKind(file));
+ const done=[],notes=[];
+ let failed=false;
+ // PDF and data first so the layout can map pages and columns.
+ if(pdfs.length){if(await loadPdfFile(pdfs[0]))done.push(`PDF ${state.pdfJs.numPages} หน้า`);else failed=true}
+ if(data.length){if(await loadDataFile(data[0]))done.push(`ข้อมูล ${state.rows.length} แถว`);else failed=true}
+ if(layouts.length){if(await loadLayoutFile(layouts[0]))done.push(`Layout ${state.fields.length} ช่อง`);else failed=true}
+ for(const [group,label] of [[pdfs,'PDF'],[data,'Excel/CSV'],[layouts,'Layout']])if(group.length>1)notes.push(`ใช้ ${label} ไฟล์แรกเท่านั้น (${group[0].name})`);
+ if(unsupported.length)notes.push('ไม่รองรับไฟล์: '+unsupported.map(file=>file.name).join(', '));
+ if(!failed&&done.length){
+  const next=!state.pdfBytes?'ต่อไป: เลือก PDF ต้นแบบ':!state.rows.length?'ต่อไป: เลือกไฟล์ Excel/CSV':!state.fields.length?'ต่อไป: เพิ่มช่องข้อมูลลงบน PDF':'พร้อมสร้าง PDF';
+  status(`โหลดแล้ว: ${done.join(' • ')}\n${next}`+(notes.length?`\n${notes.join('\n')}`:''));
+ }else if(notes.length){
+  status(($('status').textContent?$('status').textContent+'\n':'')+notes.join('\n'));
+ }
+}
+const dropZone=$('dropZone');
+dropZone.onclick=()=>$('anyFileInput').click();
+dropZone.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();$('anyFileInput').click()}};
+$('anyFileInput').onchange=async event=>{
+ const files=[...event.target.files];
+ event.target.value='';
+ await loadFiles(files);
+};
+// Accept drops anywhere on the page (and stop the browser from opening the file).
+let dragDepth=0;
+const hasFiles=event=>[...(event.dataTransfer?.types||[])].includes('Files');
+window.addEventListener('dragenter',event=>{if(!hasFiles(event))return;dragDepth++;dropZone.classList.add('dragging')});
+window.addEventListener('dragleave',event=>{if(!hasFiles(event))return;dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)dropZone.classList.remove('dragging')});
+window.addEventListener('dragover',event=>{if(!hasFiles(event))return;event.preventDefault();event.dataTransfer.dropEffect='copy'});
+window.addEventListener('drop',event=>{
+ if(!hasFiles(event))return;
+ event.preventDefault();
+ dragDepth=0;
+ dropZone.classList.remove('dragging');
+ loadFiles(event.dataTransfer.files);
+});
+$('pageNum').addEventListener('change',()=>{state.layoutPage=num($('pageNum').value,1);updateRuleStats()});
+renderLoadedFiles();
+
+// ---- Show the offline-setup note only when a library failed to load ----
+offlineNote.hidden=['pdfjsLib','PDFLib','fontkit','XLSX','bwipjs'].every(key=>window[key]);
+
+// ---- One sample-row navigator above the editor (replaces the number box) ----
+const rowNav=document.createElement('div');
+rowNav.id='rowNav';
+rowNav.className='row-nav';
+rowNav.innerHTML='<span>แถวตัวอย่าง</span><button type="button" id="rowPrev" aria-label="แถวก่อนหน้า">◀</button><input id="rowNavInput" type="number" min="1" value="1" aria-label="ลำดับแถวตัวอย่าง"><span id="rowNavTotal">/ 0</span><button type="button" id="rowNext" aria-label="แถวถัดไป">▶</button>';
+$('sheetWrap').before(rowNav);
+function updateRowNav(){
+ const count=state.rows.length;
+ const current=clamp(Math.round(num($('rowIndex').value,1)),1,Math.max(1,count));
+ rowNav.hidden=!count||state.livePreview;
+ $('rowNavInput').value=current;
+ $('rowNavInput').max=Math.max(1,count);
+ $('rowNavTotal').textContent='/ '+count;
+ $('rowPrev').disabled=current<=1;
+ $('rowNext').disabled=current>=count;
+}
+function setSampleRow(n){
+ const count=Math.max(1,state.rows.length);
+ $('rowIndex').value=clamp(Math.round(num(n,1)),1,count);
+ $('rowIndex').dispatchEvent(new Event('input'));
+ updateRowNav();
+}
+$('rowPrev').onclick=()=>setSampleRow(num($('rowIndex').value,1)-1);
+$('rowNext').onclick=()=>setSampleRow(num($('rowIndex').value,1)+1);
+$('rowNavInput').onchange=()=>setSampleRow($('rowNavInput').value);
+const toggleLivePreviewBase=toggleLivePreview;
+toggleLivePreview=function(on){
+ if(!on&&state.livePreview)$('rowIndex').value=state.livePageNum;
+ toggleLivePreviewBase(on);
+ updateRowNav();
+};
+const readSheetBase=readSheet;
+readSheet=function(){readSheetBase();updateRowNav()};
+$('sheetSelect').onchange=readSheet;
+updateRowNav();
+
+// ---- Start a new layout ----
+const newLayoutButton=document.createElement('button');
+newLayoutButton.type='button';
+newLayoutButton.id='newLayout';
+newLayoutButton.textContent='เริ่มใหม่';
+newLayoutButton.title='ล้างช่องข้อมูลและเงื่อนไขทั้งหมด';
+$('loadLayout').after(newLayoutButton);
+newLayoutButton.onclick=()=>{
+ if(!state.fields.length&&!state.conditionRules.length)return;
+ if(!window.confirm('ล้างช่องข้อมูลและเงื่อนไขทั้งหมดเพื่อเริ่ม Layout ใหม่?\n(ไฟล์ PDF และ Excel ยังอยู่)'))return;
+ checkpointUndo();
+ state.fields=[];
+ state.conditionRules=[];
+ state.strictRules=false;
+ state.selected=null;
+ state.selectedIds=new Set();
+ state.pendingLayoutFonts=new Set();
+ setLoadedFile('layout',null);
+ drawFields();updatePanel();renderConditionRules();drawPage();
+ status('เริ่ม Layout ใหม่แล้ว • กด "ย้อนกลับ" เพื่อเอาช่องข้อมูลคืน');
+};
+
+// ---- Remember the latest layout (fields, rules, fonts) in this browser ----
+const layoutMemory={
+ db:null,
+ open(){
+  if(this.db)return this.db;
+  this.db=new Promise((resolve,reject)=>{
+   const request=indexedDB.open('pdf-bulk-studio',1);
+   request.onupgradeneeded=()=>request.result.createObjectStore('kv');
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error);
+  });
+  return this.db;
+ },
+ async run(mode,action){
+  const db=await this.open();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction('kv',mode);
+   const request=action(tx.objectStore('kv'));
+   tx.oncomplete=()=>resolve(request.result);
+   tx.onerror=()=>reject(tx.error);
+  });
+ },
+ get(){return this.run('readonly',store=>store.get('lastLayout'))},
+ set(value){return this.run('readwrite',store=>store.put(value,'lastLayout'))}
+};
+let autosaveReady=false,autosaveTimer=null;
+function scheduleAutosave(){
+ if(!autosaveReady||!window.indexedDB)return;
+ clearTimeout(autosaveTimer);
+ autosaveTimer=setTimeout(()=>{
+  layoutMemory.set(buildLayout()).catch(error=>console.warn('Autosave failed',error));
+ },800);
+}
+const drawFieldsBeforeAutosave=drawFields;
+drawFields=function(...args){
+ const result=drawFieldsBeforeAutosave.apply(this,args);
+ scheduleAutosave();
+ return result;
+};
+(async()=>{
+ try{
+  if(!window.indexedDB)return;
+  const saved=await layoutMemory.get();
+  if(saved&&Array.isArray(saved.fields)&&saved.fields.length&&!state.fields.length){
+   await applyLayoutData(saved,{restored:true});
+   setLoadedFile('layout','Layout ล่าสุด',`${state.fields.length} ช่อง • กู้คืนอัตโนมัติ`);
+  }
+ }catch(error){
+  console.warn('Restore failed',error);
+ }finally{
+  autosaveReady=true;
+ }
+})();
 </script></body></html>
